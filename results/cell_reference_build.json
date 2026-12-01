@@ -1,0 +1,84 @@
+{
+  "source": "data/raw/GSE35069_series_matrix.txt.gz",
+  "accession": "GSE35069",
+  "platform": "GPL13534",
+  "n_samples_total": 60,
+  "labels": {
+    "MIXTURE": 12,
+    "Gran": 6,
+    "CD4T": 6,
+    "CD8T": 6,
+    "Mono": 6,
+    "Bcell": 6,
+    "NK": 6,
+    "Neu": 6,
+    "Eos": 6
+  },
+  "cell_types": [
+    "CD8T",
+    "CD4T",
+    "NK",
+    "Bcell",
+    "Mono",
+    "Gran"
+  ],
+  "n_markers": 600,
+  "markers_per_type": {
+    "CD8T": 100,
+    "CD4T": 100,
+    "NK": 100,
+    "Bcell": 100,
+    "Mono": 100,
+    "Gran": 100
+  },
+  "reference_profile_correlations": {
+    "CD8T": {
+      "CD8T": 1.0,
+      "CD4T": 0.8457,
+      "NK": 0.8974,
+      "Bcell": 0.5716,
+      "Mono": 0.6159,
+      "Gran": 0.5631
+    },
+    "CD4T": {
+      "CD8T": 0.8457,
+      "CD4T": 1.0,
+      "NK": 0.7609,
+      "Bcell": 0.564,
+      "Mono": 0.6577,
+      "Gran": 0.5723
+    },
+    "NK": {
+      "CD8T": 0.8974,
+      "CD4T": 0.7609,
+      "NK": 1.0,
+      "Bcell": 0.5993,
+      "Mono": 0.6945,
+      "Gran": 0.5987
+    },
+    "Bcell": {
+      "CD8T": 0.5716,
+      "CD4T": 0.564,
+      "NK": 0.5993,
+      "Bcell": 1.0,
+      "Mono": 0.5426,
+      "Gran": 0.4334
+    },
+    "Mono": {
+      "CD8T": 0.6159,
+      "CD4T": 0.6577,
+      "NK": 0.6945,
+      "Bcell": 0.5426,
+      "Mono": 1.0,
+      "Gran": 0.6425
+    },
+    "Gran": {
+      "CD8T": 0.5631,
+      "CD4T": 0.5723,
+      "NK": 0.5987,
+      "Bcell": 0.4334,
+      "Mono": 0.6425,
+      "Gran": 1.0
+    }
+  }
+}

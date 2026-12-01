@@ -338,15 +338,73 @@ little out on its own. It is reported because it was pre-specified, not because 
 anything.
 
 **What would explain the combination.** A strong shared dimension that averaging cannot sharpen
-is what you would see if the shared variance is not independent error around a true aging signal
-but **common method variance**: the same array, the same tissue, the same preprocessing, and above
-all the same leukocyte-composition confounding entering every clock. Averaging cancels independent
-error; it does not cancel a confounder all four share. That would put the common factor partly in
-the red "other biology" arm of Figure 1b rather than the blue one.
+would be what you see if the shared variance were not independent error around a true aging
+signal but **common method variance**: the same array, the same tissue, the same preprocessing,
+and above all the same leukocyte-composition confounding entering every clock. That was the
+hypothesis when this section was first written. It is testable, and it is wrong.
 
-This is a hypothesis the data here is consistent with, not a result. The direct test is to
-recompute age acceleration with estimated cell proportions regressed out and ask whether the first
-component shrinks. That needs cell-composition estimates this repository does not yet produce.
+### Testing it: leukocyte composition, estimated from purified cells
+
+`scripts/build_cell_reference.py` builds a deconvolution reference from Reinius et al. (2012),
+who profiled purified leukocyte populations on the same 450K platform as both cohorts
+(GSE35069). Building it from the source accession rather than importing an R package keeps the
+chain reproducible. `scripts/estimate_cell_composition.py` then solves for each sample's cell
+proportions by non-negative least squares, which is Houseman's constrained projection.
+
+The estimates validate before they are used:
+
+| Check | Result |
+|---|---|
+| Reference study's own whole blood (n=6) | Gran 56%, CD4T 17%, Mono 7%, CD8T 7%, NK 7%, Bcell 6% |
+| Raw weight sum, never constrained to 1 | **1.009** (whole blood), 1.015 and 0.989 (cohorts) |
+| Relative reconstruction residual | 0.05 to 0.07 |
+| Granulocytes rise with age (expected) | r = +0.122, p = 0.002 (GSE40279) |
+| CD8 T cells fall with age (expected) | r = -0.175, p = 6e-06 |
+| B cells fall with age (expected) | r = -0.256, p = 3e-11 |
+
+Known age associations are recovered with the right signs without being fitted for, and the
+weights sum to one without being made to.
+
+### The result: the hypothesis was wrong, and something more useful is true
+
+| | PC1 variance | Tetrads violated |
+|---|---|---|
+| Unadjusted, GSE40279 | 67.2% | **2 of 3** |
+| Cell-adjusted, GSE40279 | **66.9%** | **0 of 3** |
+| Unadjusted, GSE41169 | 65.0% | 1 of 3 |
+| Cell-adjusted, GSE41169 | **69.2%** | **0 of 3** |
+
+**The common factor is not cell composition.** PC1 moves by 0.3 points in the larger cohort.
+The prediction that it would shrink is refuted.
+
+**But cell composition was what broke the single-factor structure.** Every tetrad violation
+disappears after adjustment, in both cohorts. Composition was contributing a second, smaller
+dimension on top of the common factor. Once it is removed, the four clocks behave as noisy
+measures of exactly one latent quantity.
+
+### What this does to a reported finding
+
+The group comparison in `clock_choice_flips` becomes a worked example. Welch tests, 33 patients
+against 56 controls:
+
+| Clock | Unadjusted | Cell-adjusted |
+|---|---|---|
+| Horvath | +1.51 y, p = 0.075 | +1.27 y, p = 0.119 |
+| Hannum | +1.13 y, p = 0.191 | +0.60 y, p = 0.421 |
+| PhenoAge | +1.08 y, p = 0.285 | +0.68 y, p = 0.465 |
+| **CausAge** | **+1.84 y, p = 0.031** | **+1.40 y, p = 0.082** |
+
+Every estimate shrinks, and the one result that cleared p < 0.05 no longer does. A paper
+reporting CausAge alone would have claimed accelerated ageing in schizophrenia; the claim does
+not survive adjustment for who was in the blood tube.
+
+**This is not the same as calling it an artefact.** Immune composition shifts with age are part
+of ageing, not only a technical nuisance, so cell proportion is partly a mediator and not purely
+a confounder. Adjusting for it removes real ageing signal along with any contamination. The
+honest reading is that the finding is **attributable to composition**, and whether that
+composition change is itself ageing is a separate question this design cannot settle. What it
+does establish is that the result is not independent of composition, which is the arm of Belsky
+and Ryan's Figure 1b that the commentary warns about.
 
 **With DamAge and AdaptAge included**, parallel analysis retains 2 components and 27 of 45 tetrads
 are violated in GSE40279, as expected from their construction. The pre-specified exclusion was

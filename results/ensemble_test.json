@@ -892,5 +892,783 @@
       ],
       "ensemble_beats_median_single": false
     }
+  },
+  "primary_cell_adjusted": {
+    "GSE40279": {
+      "n": 656,
+      "clocks": [
+        "Horvathv1",
+        "Hannum",
+        "PhenoAge",
+        "YingCausAge"
+      ],
+      "eigenvalues": [
+        2.67643165622,
+        0.491163234283,
+        0.454160501696,
+        0.378244607797
+      ],
+      "parallel_95th": [
+        1.13648939754,
+        1.0585446172,
+        0.999741844407,
+        0.956136152537
+      ],
+      "n_components_retained": 1,
+      "pc1_variance_explained": 0.669107914056,
+      "pc1_loadings": {
+        "Horvathv1": 0.512786189951,
+        "Hannum": 0.499947662083,
+        "PhenoAge": 0.486862806257,
+        "YingCausAge": 0.500067261934
+      },
+      "n_tetrads": 3,
+      "n_tetrad_violations": 0,
+      "violations": []
+    },
+    "GSE41169": {
+      "n": 89,
+      "clocks": [
+        "Horvathv1",
+        "Hannum",
+        "PhenoAge",
+        "YingCausAge"
+      ],
+      "eigenvalues": [
+        2.76929496997,
+        0.546304581298,
+        0.354604395809,
+        0.329796052921
+      ],
+      "parallel_95th": [
+        1.38222727132,
+        1.15224357923,
+        0.999795090055,
+        0.873217500877
+      ],
+      "n_components_retained": 1,
+      "pc1_variance_explained": 0.692323742493,
+      "pc1_loadings": {
+        "Horvathv1": 0.452627005412,
+        "Hannum": 0.511709127628,
+        "PhenoAge": 0.519432600906,
+        "YingCausAge": 0.513295563774
+      },
+      "n_tetrads": 3,
+      "n_tetrad_violations": 0,
+      "violations": []
+    },
+    "loading_congruence_across_cohorts": 0.997503380475,
+    "external_contrast": {
+      "labels": [
+        "diseasestatus (1=control, 2=scz patient): 1",
+        "diseasestatus (1=control, 2=scz patient): 2"
+      ],
+      "n_per_group": [
+        33,
+        56
+      ],
+      "d_single": {
+        "Horvathv1": -0.342232553205,
+        "Hannum": -0.167968575472,
+        "PhenoAge": -0.147743397806,
+        "YingCausAge": -0.346745760365
+      },
+      "median_abs_d_single": 0.255100564339,
+      "max_abs_d_single": 0.346745760365,
+      "d_ensemble": -0.302310621276,
+      "ensemble_p": 0.171873796164,
+      "gap_vs_median_single": 0.0472100569369,
+      "gap_ci": [
+        -0.129292377456,
+        0.183260449174
+      ],
+      "ensemble_beats_median_single": false
+    }
+  },
+  "all_six_cell_adjusted": {
+    "GSE40279": {
+      "n": 656,
+      "clocks": [
+        "Horvathv1",
+        "Hannum",
+        "PhenoAge",
+        "YingCausAge",
+        "YingDamAge",
+        "YingAdaptAge"
+      ],
+      "eigenvalues": [
+        3.049555991,
+        1.48955099978,
+        0.491950190356,
+        0.475615439343,
+        0.380089688936,
+        0.11323769059
+      ],
+      "parallel_95th": [
+        1.18295866656,
+        1.10829973911,
+        1.0500010027,
+        1.00227909885,
+        0.963961579178,
+        0.916802754431
+      ],
+      "n_components_retained": 2,
+      "pc1_variance_explained": 0.508259331833,
+      "pc1_loadings": {
+        "Horvathv1": 0.463574295885,
+        "Hannum": 0.44887195237,
+        "PhenoAge": 0.450870613838,
+        "YingCausAge": 0.480542748743,
+        "YingDamAge": 0.385454538093,
+        "YingAdaptAge": 0.0288443728034
+      },
+      "n_tetrads": 45,
+      "n_tetrad_violations": 22,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0448142301711,
+          "ci": [
+            0.00246052772332,
+            0.0863202734185
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge"
+          ],
+          "diff": 0.0756532625171,
+          "ci": [
+            0.0294132684043,
+            0.122847883653
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge"
+          ],
+          "diff": 0.0637226603501,
+          "ci": [
+            0.0152195826349,
+            0.111026793113
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.134759866288,
+          "ci": [
+            0.0833918381961,
+            0.187144836076
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.139020029199,
+          "ci": [
+            0.095721374475,
+            0.182547793042
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.402640056536,
+          "ci": [
+            -0.461356398748,
+            -0.330424684753
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.407006948596,
+          "ci": [
+            -0.45669240795,
+            -0.351469843222
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.0950507267071,
+          "ci": [
+            0.0533409425107,
+            0.136654997231
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.0491183394839,
+          "ci": [
+            0.00874243796877,
+            0.0882139499399
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.342067195872,
+          "ci": [
+            -0.387724163958,
+            -0.278762358852
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.383817829097,
+          "ci": [
+            -0.432697805206,
+            -0.320361164666
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.388883648246,
+          "ci": [
+            -0.431853949647,
+            -0.328553094424
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.436576526427,
+          "ci": [
+            -0.488287138843,
+            -0.366262230189
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.0476928781812,
+          "ci": [
+            -0.0939250229576,
+            -0.000533469780284
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.0653568404366,
+          "ci": [
+            0.0205343239503,
+            0.111743877451
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.106130958328,
+          "ci": [
+            0.0561391111636,
+            0.15359235193
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.335737054873,
+          "ci": [
+            -0.385636205756,
+            -0.281558981753
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.369536373236,
+          "ci": [
+            -0.433853987669,
+            -0.300252065884
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.355367555666,
+          "ci": [
+            -0.399422273371,
+            -0.305542103188
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.393230215614,
+          "ci": [
+            -0.462555980765,
+            -0.319276067664
+          ]
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.375261827898,
+          "ci": [
+            -0.432940690235,
+            -0.299623865374
+          ]
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.368117903925,
+          "ci": [
+            -0.424304484042,
+            -0.283277566982
+          ]
+        }
+      ]
+    },
+    "GSE41169": {
+      "n": 89,
+      "clocks": [
+        "Horvathv1",
+        "Hannum",
+        "PhenoAge",
+        "YingCausAge",
+        "YingDamAge",
+        "YingAdaptAge"
+      ],
+      "eigenvalues": [
+        3.21878291103,
+        1.47418940731,
+        0.509930222936,
+        0.375088966888,
+        0.304697611097,
+        0.117310880733
+      ],
+      "parallel_95th": [
+        1.52170619103,
+        1.28245434837,
+        1.12459146922,
+        1.00406406608,
+        0.893538877299,
+        0.770285194957
+      ],
+      "n_components_retained": 2,
+      "pc1_variance_explained": 0.536463818505,
+      "pc1_loadings": {
+        "Horvathv1": 0.426609609104,
+        "Hannum": 0.430830181012,
+        "PhenoAge": 0.46722397583,
+        "YingCausAge": 0.472804404765,
+        "YingDamAge": 0.42391851487,
+        "YingAdaptAge": -0.10411743631
+      },
+      "n_tetrads": 45,
+      "n_tetrad_violations": 22,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge"
+          ],
+          "diff": -0.169611208731,
+          "ci": [
+            -0.27014561173,
+            -0.0496214826229
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.103035365889,
+          "ci": [
+            -0.175617313489,
+            -0.0192759172469
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingAdaptAge"
+          ],
+          "diff": 0.18026090291,
+          "ci": [
+            0.0210175187347,
+            0.294736020304
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.112709074413,
+          "ci": [
+            0.0289631502316,
+            0.185324910238
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": -0.161986332157,
+          "ci": [
+            -0.246973780996,
+            -0.0608657444735
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingCausAge",
+            "YingAdaptAge"
+          ],
+          "diff": 0.17593628213,
+          "ci": [
+            0.0227373977589,
+            0.288005862127
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.409863019088,
+          "ci": [
+            -0.528132385206,
+            -0.222185689216
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.272949215604,
+          "ci": [
+            -0.369145741478,
+            -0.117696746659
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": 0.136913803484,
+          "ci": [
+            0.0319432381474,
+            0.221757385926
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.328550269981,
+          "ci": [
+            -0.443425733448,
+            -0.143970930813
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.273361148472,
+          "ci": [
+            -0.388217670317,
+            -0.105026747883
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.352625684541,
+          "ci": [
+            -0.478873234704,
+            -0.157953689335
+          ]
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.256921744143,
+          "ci": [
+            -0.399334178455,
+            -0.0436210530503
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge"
+          ],
+          "diff": 0.165162104486,
+          "ci": [
+            0.0485465931041,
+            0.268832217404
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.12726529545,
+          "ci": [
+            -0.212619164298,
+            -0.0268146403055
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.416787118866,
+          "ci": [
+            -0.502557609532,
+            -0.263786394409
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.510997321126,
+          "ci": [
+            -0.600152287858,
+            -0.337660056321
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.0942102022597,
+          "ci": [
+            -0.167308727892,
+            -0.0188787880625
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.423138331049,
+          "ci": [
+            -0.518772870671,
+            -0.263418644227
+          ]
+        },
+        {
+          "quad": [
+            "Hannum",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.512758431664,
+          "ci": [
+            -0.603141814149,
+            -0.344503286836
+          ]
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.435007972459,
+          "ci": [
+            -0.538911296861,
+            -0.277027376326
+          ]
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge"
+          ],
+          "diff": -0.40527953854,
+          "ci": [
+            -0.508645168864,
+            -0.231652682689
+          ]
+        }
+      ]
+    },
+    "loading_congruence_across_cohorts": 0.989411235905,
+    "external_contrast": {
+      "labels": [
+        "diseasestatus (1=control, 2=scz patient): 1",
+        "diseasestatus (1=control, 2=scz patient): 2"
+      ],
+      "n_per_group": [
+        33,
+        56
+      ],
+      "d_single": {
+        "Horvathv1": -0.342232553205,
+        "Hannum": -0.167968575472,
+        "PhenoAge": -0.147743397806,
+        "YingCausAge": -0.346745760365,
+        "YingDamAge": -0.0121588030188,
+        "YingAdaptAge": -0.234508571537
+      },
+      "median_abs_d_single": 0.201238573505,
+      "max_abs_d_single": 0.346745760365,
+      "d_ensemble": -0.31521704413,
+      "ensemble_p": 0.154483950234,
+      "gap_vs_median_single": 0.113978470625,
+      "gap_ci": [
+        -0.14564776796,
+        0.277391189732
+      ],
+      "ensemble_beats_median_single": false
+    }
   }
 }

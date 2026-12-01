@@ -62,19 +62,40 @@ TEST_MATRIX = "data/raw/GSE41169_series_matrix.txt.gz"
 SEED = 20261201
 
 
-def age_acceleration(df):
-    slope, intercept = np.polyfit(df.age, df.predicted, 1)
-    return df.predicted - (slope * df.age + intercept)
+def age_acceleration(df, cells=None):
+    """Residual of predicted on chronological age, optionally also on cell composition.
+
+    The unadjusted version is the field's standard definition. The adjusted version additionally
+    regresses out estimated leukocyte proportions, which is the direct test of whether the
+    clocks' shared variance is shared aging signal or shared composition.
+
+    Proportions sum to one, so the design matrix would be singular with all of them plus an
+    intercept. One column is dropped, which is the standard handling for compositional
+    predictors and changes the fit not at all.
+    """
+    X = np.column_stack([np.ones(len(df)), df.age.values])
+    if cells is not None:
+        X = np.column_stack([X, cells.values[:, :-1]])
+    beta, *_ = np.linalg.lstsq(X, df.predicted.values, rcond=None)
+    return pd.Series(df.predicted.values - X @ beta, index=df.index)
 
 
-def load(cohort, clocks):
+def load(cohort, clocks, cells=None):
     out = {}
     for c in clocks:
         p = f"results/{c}_{cohort}.csv"
         if not os.path.exists(p):
             sys.exit(f"missing {p}: run scripts/run_published_clocks.py first")
-        out[c] = age_acceleration(pd.read_csv(p))
+        out[c] = age_acceleration(pd.read_csv(p), cells)
     return pd.DataFrame(out)
+
+
+def cell_proportions(cohort):
+    """Estimated leukocyte proportions, or None if they have not been produced yet."""
+    p = f"results/cell_proportions_{cohort}.csv"
+    if not os.path.exists(p):
+        return None
+    return pd.read_csv(p, index_col=0).reset_index(drop=True)
 
 
 def parallel_analysis(X, n_iter, rng):
@@ -211,11 +232,20 @@ def main():
     rng = np.random.default_rng(SEED)
     report = {"primary_clocks": PRIMARY, "excluded_by_design": BY_DESIGN_OPPOSED}
 
-    for setname, clocks in [("primary", PRIMARY), ("all_six", PRIMARY + BY_DESIGN_OPPOSED)]:
+    variants = [("", None)]
+    if any(cell_proportions(c) is not None for c in COHORTS):
+        variants.append(("_cell_adjusted", True))
+
+    for suffix, adjust in variants:
+      for setname, clocks in [("primary", PRIMARY), ("all_six", PRIMARY + BY_DESIGN_OPPOSED)]:
+        setname = setname + suffix
         report[setname] = {}
         load_vecs = {}
         for cohort, acc in COHORTS.items():
-            df = load(cohort, clocks)
+            cells = cell_proportions(cohort) if adjust else None
+            if adjust and cells is None:
+                continue
+            df = load(cohort, clocks, cells)
             X = df.values
             obs, thresh, nfac = parallel_analysis(X, args.iter, rng)
             pc1, var1 = loadings(X)
@@ -233,23 +263,30 @@ def main():
                 "violations": [{"quad": [clocks[i] for i in q], "diff": d,
                                 "ci": [lo, hi]} for q, d, lo, hi in viol],
             }
-        report[setname]["loading_congruence_across_cohorts"] = tucker_phi(
-            load_vecs["train"], load_vecs["test"])
-        if os.path.exists(TEST_MATRIX):
+        if len(load_vecs) == 2:
+            report[setname]["loading_congruence_across_cohorts"] = tucker_phi(
+                load_vecs["train"], load_vecs["test"])
+        if os.path.exists(TEST_MATRIX) and "test" in load_vecs:
             report[setname]["external_contrast"] = ensemble_vs_single(
-                load("test", clocks), groups(TEST_MATRIX), rng, args.boot)
+                load("test", clocks, cell_proportions("test") if adjust else None),
+                groups(TEST_MATRIX), rng, args.boot)
 
-    print(f"{'set':10s} {'cohort':10s} {'n':>5s} {'PC1 var':>8s} {'factors':>8s} "
+    print(f"{'set':24s} {'cohort':10s} {'n':>5s} {'PC1 var':>8s} {'factors':>8s} "
           f"{'tetrad violations':>19s}")
-    for setname in ("primary", "all_six"):
+    for setname in [k for k in report if isinstance(report[k], dict)
+                    and any(a in report[k] for a in COHORTS.values())]:
         for acc in COHORTS.values():
+            if acc not in report[setname]:
+                continue
             r = report[setname][acc]
-            print(f"{setname:10s} {acc:10s} {r['n']:5d} {r['pc1_variance_explained']:7.1%} "
+            print(f"{setname:24s} {acc:10s} {r['n']:5d} "
+                  f"{r['pc1_variance_explained']:7.1%} "
                   f"{r['n_components_retained']:8d} "
                   f"{r['n_tetrad_violations']:>8d} of {r['n_tetrads']:<8d}")
-        print(f"{'':10s} loading congruence across cohorts (Tucker phi): "
-              f"{report[setname]['loading_congruence_across_cohorts']:+.3f}")
-    for setname in ("primary", "all_six"):
+        if "loading_congruence_across_cohorts" in report[setname]:
+            print(f"{'':24s} loading congruence across cohorts (Tucker phi): "
+                  f"{report[setname]['loading_congruence_across_cohorts']:+.3f}")
+    for setname in [k for k in report if isinstance(report[k], dict)]:
         e = report[setname].get("external_contrast")
         if not e:
             continue
