@@ -201,8 +201,11 @@ Height is not an ageing phenotype, so this is not a result about ageing. The rat
 of the outcome GWAS and nothing else: 0.09 for lifespan, whose per-SNP effects are tiny, 0.19 for
 type 2 diabetes, 0.51 for height.
 
-The reason is the instrument count. 64% of tested CpGs have exactly one usable instrument, and a
-one-instrument Wald ratio has the same p-value as the SNP-outcome association itself. So "causal
+The reason is the instrument count. On the height run, 87% of tested CpGs have exactly one usable
+instrument (1,010 of 1,158), and a one-instrument Wald ratio has the same p-value as the
+SNP-outcome association itself. The 64% quoted earlier is the lifespan run, where fewer CpGs
+survive harmonisation against a GWAS with much smaller per-SNP effects; the single-instrument
+share is 78% on type 2 diabetes. So "causal
 CpG" collapses into "this locus associates with the outcome", which in a well-powered GWAS of a
 polygenic trait is a large share of genomically active loci. That is pleiotropy detection, not
 causal inference about methylation.
