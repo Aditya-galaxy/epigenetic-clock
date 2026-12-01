@@ -235,7 +235,7 @@ has a large one.
 | Horvath vs PhenoAge | 0.53 | 0.47 |
 | Hannum vs PhenoAge | 0.56 | 0.69 |
 | Median across all 15 pairs | 0.50 | 0.47 |
-| **Top-decile overlap, Horvath vs Hannum** | **26 of 65 (J = 0.25)** | **2 of 9 (J = 0.12)** |
+| **Top-decile overlap, Horvath vs Hannum** | **27 of 66 (J = 0.26)** | **2 of 9 (J = 0.12)** |
 
 The two most used clocks in the field agree on about a quarter of the people they call fastest
 ageing, and on the younger cohort rather less. DamAge and AdaptAge correlate at r = -0.62 with
