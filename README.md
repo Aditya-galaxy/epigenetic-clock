@@ -219,6 +219,53 @@ uses Benjamini-Hochberg and none of those. So the honest conclusion is narrower 
 says yes to half of them for a trait chosen precisely because it should say no. If anything this is
 an argument that their colocalization step is doing the work.
 
+## Do different clocks agree about who is ageing fast?
+
+If a trial reports that a treatment slowed "the epigenetic clock" on two of the five clocks it
+measured, one explanation is that the treatment moved some biology and not other biology. Another
+is that the clocks disagree about individuals before any treatment is given.
+
+`scripts/clock_agreement.py` measures the second. Age acceleration is the residual of predicted on
+chronological age, the standard definition, and the question is how far two clocks agree about who
+has a large one.
+
+| | GSE40279 (n=656) | GSE41169 (n=89) |
+|---|---:|---:|
+| Horvath vs Hannum, Pearson r | **0.61** | **0.36** |
+| Horvath vs PhenoAge | 0.53 | 0.47 |
+| Hannum vs PhenoAge | 0.56 | 0.69 |
+| Median across all 15 pairs | 0.50 | 0.47 |
+| **Top-decile overlap, Horvath vs Hannum** | **26 of 65 (J = 0.25)** | **2 of 9 (J = 0.12)** |
+
+The two most used clocks in the field agree on about a quarter of the people they call fastest
+ageing, and on the younger cohort rather less. DamAge and AdaptAge correlate at r = -0.62 with
+each other, which is by design: they were built to separate damaging from adaptive change.
+
+## Does that disagreement change an answer?
+
+`scripts/clock_choice_flips.py` asks it directly. GSE41169 holds 33 controls and 56 schizophrenia
+patients, which has the shape of a trial analysis: one group difference, several clocks, one
+conclusion per clock.
+
+| Clock | Difference (years) | 95% CI | p | |
+|---|---:|---|---:|---|
+| Horvath | +1.51 | [-0.14, +3.16] | 0.075 | null |
+| Hannum | +1.13 | [-0.49, +2.86] | 0.191 | null |
+| PhenoAge | +1.08 | [-0.82, +3.03] | 0.285 | null |
+| **CausAge** | **+1.84** | **[+0.26, +3.50]** | **0.031** | **difference** |
+| DamAge | +1.08 | [-2.85, +4.93] | 0.591 | null |
+| AdaptAge | +1.43 | [-1.92, +4.93] | 0.426 | null |
+| the elastic net in this repo | +1.20 | [-0.37, +2.76] | | null |
+
+**Every estimate points the same way, between +1.1 and +1.8 years, and one clears p < 0.05.**
+Nothing about the biology differs between rows. What differs is precision and which side of a
+threshold each clock lands on. A paper reporting only CausAge would conclude that schizophrenia
+shows accelerated epigenetic ageing; one reporting only Horvath would conclude it does not.
+
+This is a lower bound on the problem rather than a measurement of it: one cohort, one comparison,
+underpowered at 33 against 56. It shows the conclusion can turn on clock choice, not how often it
+does.
+
 ## Data
 
 Public Illumina 450K methylation arrays from GEO, both whole blood:
