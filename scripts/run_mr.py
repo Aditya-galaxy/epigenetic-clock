@@ -105,13 +105,16 @@ def benjamini_hochberg(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default="results/mr_parental_lifespan.json")
+    ap.add_argument("--outcome", default=OUTCOME,
+                    help="instrument-filtered outcome table from a fetch script")
+    ap.add_argument("--per-cpg", default="results/mr_per_cpg.csv")
     args = ap.parse_args()
 
-    for path in (MQTLS, OUTCOME):
+    for path in (MQTLS, args.outcome):
         if not os.path.exists(path):
             sys.exit(f"missing {path}")
     mqtls = json.load(open(MQTLS))
-    od = pd.read_csv(OUTCOME, sep="\t")
+    od = pd.read_csv(args.outcome, sep="\t").drop_duplicates("SNP")
     outcome = {r["SNP"]: r for _, r in od.iterrows()}
     print(f"outcome rows: {len(outcome)}")
 
@@ -124,7 +127,7 @@ def main():
     df["qval"] = benjamini_hochberg(df.pval.values)
     df = df.sort_values("pval")
     os.makedirs("results", exist_ok=True)
-    df.to_csv("results/mr_per_cpg.csv", index=False)
+    df.to_csv(args.per_cpg, index=False)
     print(f"CpGs with a usable causal estimate: {len(df)}")
     print(f"  q < 0.05: {int((df.qval < 0.05).sum())}")
 
@@ -148,7 +151,7 @@ def main():
 
     with open(args.out, "w") as fh:
         json.dump(report, fh, indent=2)
-    print(f"\nwritten to {args.out} and results/mr_per_cpg.csv")
+    print(f"\nwritten to {args.out} and {args.per_cpg}")
 
 
 if __name__ == "__main__":

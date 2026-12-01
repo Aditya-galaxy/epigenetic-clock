@@ -1,0 +1,50 @@
+{
+  "Horvathv1": {
+    "n_cpgs": 353,
+    "tested": 110,
+    "tested_pct": 31.161473087818695,
+    "significant": 7,
+    "significant_pct_of_tested": 6.363636363636363,
+    "selected_by_mr": false
+  },
+  "Hannum": {
+    "n_cpgs": 71,
+    "tested": 28,
+    "tested_pct": 39.436619718309856,
+    "significant": 3,
+    "significant_pct_of_tested": 10.714285714285714,
+    "selected_by_mr": false
+  },
+  "PhenoAge": {
+    "n_cpgs": 513,
+    "tested": 170,
+    "tested_pct": 33.13840155945419,
+    "significant": 11,
+    "significant_pct_of_tested": 6.470588235294118,
+    "selected_by_mr": false
+  },
+  "YingCausAge": {
+    "n_cpgs": 585,
+    "tested": 380,
+    "tested_pct": 64.95726495726495,
+    "significant": 34,
+    "significant_pct_of_tested": 8.947368421052632,
+    "selected_by_mr": true
+  },
+  "YingDamAge": {
+    "n_cpgs": 1089,
+    "tested": 712,
+    "tested_pct": 65.38108356290175,
+    "significant": 49,
+    "significant_pct_of_tested": 6.882022471910112,
+    "selected_by_mr": true
+  },
+  "YingAdaptAge": {
+    "n_cpgs": 999,
+    "tested": 660,
+    "tested_pct": 66.06606606606607,
+    "significant": 61,
+    "significant_pct_of_tested": 9.242424242424242,
+    "selected_by_mr": true
+  }
+}
