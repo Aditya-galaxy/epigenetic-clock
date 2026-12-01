@@ -14,13 +14,17 @@ top decile answers it for the people a trial would actually be powered on.
 import argparse
 import json
 import os
+import pathlib
 import sys
 from itertools import combinations
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from _round import clean
 
 CLOCKS = ["Horvathv1", "Hannum", "PhenoAge", "YingCausAge", "YingDamAge", "YingAdaptAge"]
 CONVENTIONAL = {"Horvathv1", "Hannum", "PhenoAge"}
@@ -47,7 +51,7 @@ def main():
                 sys.exit(f"missing {path}: run scripts/run_published_clocks.py first")
             acc[clock] = age_acceleration(pd.read_csv(path))
         A = pd.DataFrame(acc)
-        n_top = max(5, int(round(len(A) * args.decile)))
+        n_top = max(5, round(len(A) * args.decile))
         top = {c: set(A[c].nlargest(n_top).index) for c in CLOCKS}
 
         pairs = []
@@ -64,7 +68,7 @@ def main():
             })
         conv = [p for p in pairs if p["both_conventional"]]
         report[accession] = {
-            "n": int(len(A)),
+            "n": len(A),
             "pairs": pairs,
             "median_r_all": float(np.median([p["pearson_r"] for p in pairs])),
             "median_r_conventional": float(np.median([p["pearson_r"] for p in conv])),
@@ -84,7 +88,7 @@ def main():
 
     os.makedirs("results", exist_ok=True)
     with open(args.out, "w") as fh:
-        json.dump(report, fh, indent=2)
+        json.dump(clean(report), fh, indent=2)
     print(f"written to {args.out}")
 
 

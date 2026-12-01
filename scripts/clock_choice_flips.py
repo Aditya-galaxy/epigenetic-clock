@@ -11,15 +11,19 @@ analysis: one group difference in age acceleration, several clocks, one conclusi
 import argparse
 import json
 import os
+import pathlib
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from scipy import stats  # noqa: E402
+import numpy as np
+import pandas as pd
+from scipy import stats
 
-from src.data import read_metadata  # noqa: E402
+from src.data import read_metadata
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from _round import clean
 
 CLOCKS = ["Horvathv1", "Hannum", "PhenoAge", "YingCausAge", "YingDamAge", "YingAdaptAge"]
 TEST = "data/raw/GSE41169_series_matrix.txt.gz"
@@ -81,9 +85,9 @@ def main():
 
     os.makedirs("results", exist_ok=True)
     with open(args.out, "w") as fh:
-        json.dump({"groups": [str(x) for x in labels],
-                   "n": [int((grp == x).sum()) for x in labels],
-                   "clocks": rows, "n_significant": n_sig}, fh, indent=2)
+        json.dump(clean({"groups": [str(x) for x in labels],
+                         "n": [int((grp == x).sum()) for x in labels],
+                         "clocks": rows, "n_significant": n_sig}), fh, indent=2)
     print(f"\nwritten to {args.out}")
 
 
