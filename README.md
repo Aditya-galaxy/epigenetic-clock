@@ -80,6 +80,55 @@ not chronological-age predictors at all (r = 0.66), so a bias in years is not a 
 of them, and they are reported only because they were run. 190 of roughly 290,000 test beta values
 were missing and filled with the training mean. One cohort pair, one platform, one tissue.
 
+## Reporting standard, assumptions and terminology
+
+The Mendelian randomisation work below is reported against **STROBE-MR** (Skrivankova et al.,
+*JAMA* 2021, PMID 34698778, doi 10.1001/jama.2021.18236), the reporting guideline for MR studies.
+The items that most often go unstated are stated here.
+
+**Design.** Two-sample Mendelian randomisation. Exposure and outcome associations come from
+separate samples, so the standard caveats about sample overlap apply and no individual-level data
+is used.
+
+**Exposure.** DNA methylation at clock CpG sites, instrumented by cis-mQTLs from GoDMC
+(Min et al., *Nat Genet* 2021) at p < 5e-8.
+
+**Outcomes.** Parental lifespan (Timmers et al. 2019, GWAS Catalog GCST006698); type 2 diabetes
+(Xue et al. 2018, GCST006867) as a **positive control outcome**, an ageing-related trait not among
+the selection criteria of the clocks under test; adult height (GCST006901) as a **negative control
+outcome**, chosen because it is not an ageing phenotype and a causal signal there indicates the
+method rather than the biology.
+
+**The three instrumental-variable assumptions, and what is and is not checked.**
+
+| Assumption | Status in this analysis |
+|---|---|
+| **Relevance**: the instrument associates with the exposure | Checked. Instruments taken at p < 5e-8 have F near 30 or above, so an F > 10 filter excludes nothing and is not presented as though it did. |
+| **Independence**: no confounding of instrument and outcome | Assumed, not testable here. European-ancestry samples throughout, which limits but does not remove population stratification. |
+| **Exclusion restriction**: the instrument affects the outcome only through the exposure | **Not satisfied in general, and this is the headline finding.** 64% of CpGs tested against lifespan have a single instrument, so MR-Egger and heterogeneity statistics cannot be computed at those sites, and a one-instrument Wald ratio is numerically the SNP-outcome association. The APOE region is the clearest violation and is removed in a declared sensitivity analysis. |
+
+**Estimators.** Wald ratio for a single instrument, inverse-variance weighting for more. Standard
+errors use the first-order approximation, which ignores uncertainty in the exposure effect.
+
+**Multiple testing.** Benjamini-Hochberg across CpGs within an outcome. The source work being
+compared against used Bonferroni plus colocalization plus Egger-intercept screening, so the
+pipelines are not equivalent and the comparison is stated as such rather than as a replication.
+
+**Harmonisation.** Palindromic SNPs are dropped rather than resolved by allele frequency, which
+costs power and avoids silently inverting a sign.
+
+**Terminology used in this repository.**
+
+| Term here | Standard term |
+|---|---|
+| "clock CpGs" | exposures |
+| "outcome GWAS" | outcome summary statistics |
+| "unassessable" | no instrument available; absence of evidence, not evidence of no effect |
+| "circular" | non-independence of the test outcome from the instrument-selection criterion |
+| "negative control" | negative control outcome (Lipsitch et al.) |
+| "clock agreement" | between-instrument concordance of a derived measure |
+| "age acceleration" | residual of predicted on chronological age |
+
 ## Which of these CpGs can Mendelian randomisation speak to at all?
 
 Before asking whether a clock is built from causal sites, there is a prior question with a factual
