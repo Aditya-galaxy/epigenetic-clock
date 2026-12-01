@@ -1,0 +1,318 @@
+{
+  "GSE40279": {
+    "n": 656,
+    "pairs": [
+      {
+        "a": "Horvathv1",
+        "b": "Hannum",
+        "pearson_r": 0.6137035040122394,
+        "spearman_r": 0.5658000984485427,
+        "top_shared": 27,
+        "top_n": 66,
+        "jaccard": 0.2571428571428571,
+        "both_conventional": true
+      },
+      {
+        "a": "Horvathv1",
+        "b": "PhenoAge",
+        "pearson_r": 0.5338589368541072,
+        "spearman_r": 0.4298064865517421,
+        "top_shared": 25,
+        "top_n": 66,
+        "jaccard": 0.2336448598130841,
+        "both_conventional": true
+      },
+      {
+        "a": "Horvathv1",
+        "b": "YingCausAge",
+        "pearson_r": 0.5838055580152192,
+        "spearman_r": 0.47927874965249706,
+        "top_shared": 20,
+        "top_n": 66,
+        "jaccard": 0.17857142857142858,
+        "both_conventional": false
+      },
+      {
+        "a": "Horvathv1",
+        "b": "YingDamAge",
+        "pearson_r": 0.3718698573411012,
+        "spearman_r": 0.3664852850034304,
+        "top_shared": 19,
+        "top_n": 66,
+        "jaccard": 0.168141592920354,
+        "both_conventional": false
+      },
+      {
+        "a": "Horvathv1",
+        "b": "YingAdaptAge",
+        "pearson_r": 0.16300552685832093,
+        "spearman_r": 0.07924593347156937,
+        "top_shared": 11,
+        "top_n": 66,
+        "jaccard": 0.09090909090909091,
+        "both_conventional": false
+      },
+      {
+        "a": "Hannum",
+        "b": "PhenoAge",
+        "pearson_r": 0.5617522126333333,
+        "spearman_r": 0.4897235619328901,
+        "top_shared": 30,
+        "top_n": 66,
+        "jaccard": 0.29411764705882354,
+        "both_conventional": true
+      },
+      {
+        "a": "Hannum",
+        "b": "YingCausAge",
+        "pearson_r": 0.5315197915232773,
+        "spearman_r": 0.48419322779445517,
+        "top_shared": 26,
+        "top_n": 66,
+        "jaccard": 0.24528301886792453,
+        "both_conventional": false
+      },
+      {
+        "a": "Hannum",
+        "b": "YingDamAge",
+        "pearson_r": 0.40377055806511447,
+        "spearman_r": 0.40117169068794106,
+        "top_shared": 18,
+        "top_n": 66,
+        "jaccard": 0.15789473684210525,
+        "both_conventional": false
+      },
+      {
+        "a": "Hannum",
+        "b": "YingAdaptAge",
+        "pearson_r": 0.08485821629265848,
+        "spearman_r": 0.06583104427718961,
+        "top_shared": 13,
+        "top_n": 66,
+        "jaccard": 0.1092436974789916,
+        "both_conventional": false
+      },
+      {
+        "a": "PhenoAge",
+        "b": "YingCausAge",
+        "pearson_r": 0.5467343484203907,
+        "spearman_r": 0.43227118577784124,
+        "top_shared": 25,
+        "top_n": 66,
+        "jaccard": 0.2336448598130841,
+        "both_conventional": false
+      },
+      {
+        "a": "PhenoAge",
+        "b": "YingDamAge",
+        "pearson_r": 0.5040893627449955,
+        "spearman_r": 0.4540338822817278,
+        "top_shared": 20,
+        "top_n": 66,
+        "jaccard": 0.17857142857142858,
+        "both_conventional": false
+      },
+      {
+        "a": "PhenoAge",
+        "b": "YingAdaptAge",
+        "pearson_r": -0.0024219262881539465,
+        "spearman_r": -0.027060554355412846,
+        "top_shared": 8,
+        "top_n": 66,
+        "jaccard": 0.06451612903225806,
+        "both_conventional": false
+      },
+      {
+        "a": "YingCausAge",
+        "b": "YingDamAge",
+        "pearson_r": 0.5435067038052932,
+        "spearman_r": 0.4948712389978652,
+        "top_shared": 21,
+        "top_n": 66,
+        "jaccard": 0.1891891891891892,
+        "both_conventional": false
+      },
+      {
+        "a": "YingCausAge",
+        "b": "YingAdaptAge",
+        "pearson_r": 0.12135567490566737,
+        "spearman_r": 0.07710701560638947,
+        "top_shared": 11,
+        "top_n": 66,
+        "jaccard": 0.09090909090909091,
+        "both_conventional": false
+      },
+      {
+        "a": "YingDamAge",
+        "b": "YingAdaptAge",
+        "pearson_r": -0.6188191628803599,
+        "spearman_r": -0.6183564449364037,
+        "top_shared": 1,
+        "top_n": 66,
+        "jaccard": 0.007633587786259542,
+        "both_conventional": false
+      }
+    ],
+    "median_r_all": 0.5040893627449955,
+    "median_r_conventional": 0.5617522126333333,
+    "median_jaccard_conventional": 0.2571428571428571
+  },
+  "GSE41169": {
+    "n": 89,
+    "pairs": [
+      {
+        "a": "Horvathv1",
+        "b": "Hannum",
+        "pearson_r": 0.3624002572637003,
+        "spearman_r": 0.1932754511406197,
+        "top_shared": 2,
+        "top_n": 9,
+        "jaccard": 0.125,
+        "both_conventional": true
+      },
+      {
+        "a": "Horvathv1",
+        "b": "PhenoAge",
+        "pearson_r": 0.47456506204448606,
+        "spearman_r": 0.3618318011576439,
+        "top_shared": 2,
+        "top_n": 9,
+        "jaccard": 0.125,
+        "both_conventional": true
+      },
+      {
+        "a": "Horvathv1",
+        "b": "YingCausAge",
+        "pearson_r": 0.5575989458963428,
+        "spearman_r": 0.4380149812734083,
+        "top_shared": 3,
+        "top_n": 9,
+        "jaccard": 0.2,
+        "both_conventional": false
+      },
+      {
+        "a": "Horvathv1",
+        "b": "YingDamAge",
+        "pearson_r": 0.5290365067852938,
+        "spearman_r": 0.41578140960163446,
+        "top_shared": 1,
+        "top_n": 9,
+        "jaccard": 0.058823529411764705,
+        "both_conventional": false
+      },
+      {
+        "a": "Horvathv1",
+        "b": "YingAdaptAge",
+        "pearson_r": -0.17508115671296262,
+        "spearman_r": -0.14424582907728978,
+        "top_shared": 1,
+        "top_n": 9,
+        "jaccard": 0.058823529411764705,
+        "both_conventional": false
+      },
+      {
+        "a": "Hannum",
+        "b": "PhenoAge",
+        "pearson_r": 0.6879719389199471,
+        "spearman_r": 0.5544262853251618,
+        "top_shared": 3,
+        "top_n": 9,
+        "jaccard": 0.2,
+        "both_conventional": true
+      },
+      {
+        "a": "Hannum",
+        "b": "YingCausAge",
+        "pearson_r": 0.5069092683025196,
+        "spearman_r": 0.3669220292815799,
+        "top_shared": 4,
+        "top_n": 9,
+        "jaccard": 0.2857142857142857,
+        "both_conventional": false
+      },
+      {
+        "a": "Hannum",
+        "b": "YingDamAge",
+        "pearson_r": 0.33228696123332524,
+        "spearman_r": 0.19128362274429692,
+        "top_shared": 1,
+        "top_n": 9,
+        "jaccard": 0.058823529411764705,
+        "both_conventional": false
+      },
+      {
+        "a": "Hannum",
+        "b": "YingAdaptAge",
+        "pearson_r": 0.16559836327058505,
+        "spearman_r": 0.12390194075587337,
+        "top_shared": 1,
+        "top_n": 9,
+        "jaccard": 0.058823529411764705,
+        "both_conventional": false
+      },
+      {
+        "a": "PhenoAge",
+        "b": "YingCausAge",
+        "pearson_r": 0.5931641135117647,
+        "spearman_r": 0.47572352740892077,
+        "top_shared": 3,
+        "top_n": 9,
+        "jaccard": 0.2,
+        "both_conventional": false
+      },
+      {
+        "a": "PhenoAge",
+        "b": "YingDamAge",
+        "pearson_r": 0.5126718564946461,
+        "spearman_r": 0.38541028260129384,
+        "top_shared": 3,
+        "top_n": 9,
+        "jaccard": 0.2,
+        "both_conventional": false
+      },
+      {
+        "a": "PhenoAge",
+        "b": "YingAdaptAge",
+        "pearson_r": -0.03664681526860543,
+        "spearman_r": -0.02921348314606742,
+        "top_shared": 0,
+        "top_n": 9,
+        "jaccard": 0.0,
+        "both_conventional": false
+      },
+      {
+        "a": "YingCausAge",
+        "b": "YingDamAge",
+        "pearson_r": 0.5879773892270747,
+        "spearman_r": 0.5018215866530474,
+        "top_shared": 3,
+        "top_n": 9,
+        "jaccard": 0.2,
+        "both_conventional": false
+      },
+      {
+        "a": "YingCausAge",
+        "b": "YingAdaptAge",
+        "pearson_r": -0.02407584205544888,
+        "spearman_r": -0.010299625468164795,
+        "top_shared": 1,
+        "top_n": 9,
+        "jaccard": 0.058823529411764705,
+        "both_conventional": false
+      },
+      {
+        "a": "YingDamAge",
+        "b": "YingAdaptAge",
+        "pearson_r": -0.6558859385413577,
+        "spearman_r": -0.6653387810691184,
+        "top_shared": 0,
+        "top_n": 9,
+        "jaccard": 0.0,
+        "both_conventional": false
+      }
+    ],
+    "median_r_all": 0.47456506204448606,
+    "median_r_conventional": 0.47456506204448606,
+    "median_jaccard_conventional": 0.125
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "groups": [
+    "diseasestatus (1=control, 2=scz patient): 1",
+    "diseasestatus (1=control, 2=scz patient): 2"
+  ],
+  "n": [
+    33,
+    56
+  ],
+  "clocks": [
+    {
+      "clock": "Horvathv1",
+      "difference_years": 1.5143926393990899,
+      "ci": [
+        -0.13722004773691437,
+        3.1587893399039197
+      ],
+      "pval": 0.07526514147117801,
+      "significant": false
+    },
+    {
+      "clock": "Hannum",
+      "difference_years": 1.1309566071386639,
+      "ci": [
+        -0.4900848822251879,
+        2.859704507096692
+      ],
+      "pval": 0.1908957141269656,
+      "significant": false
+    },
+    {
+      "clock": "PhenoAge",
+      "difference_years": 1.0786354583944293,
+      "ci": [
+        -0.8216214421065227,
+        3.032135501129699
+      ],
+      "pval": 0.28544325334371234,
+      "significant": false
+    },
+    {
+      "clock": "YingCausAge",
+      "difference_years": 1.839136972118398,
+      "ci": [
+        0.2575998238264958,
+        3.5001253641491976
+      ],
+      "pval": 0.030603767111110423,
+      "significant": true
+    },
+    {
+      "clock": "YingDamAge",
+      "difference_years": 1.0831501947695756,
+      "ci": [
+        -2.8530843732505513,
+        4.931459929362077
+      ],
+      "pval": 0.590727800480136,
+      "significant": false
+    },
+    {
+      "clock": "YingAdaptAge",
+      "difference_years": 1.4293754226672437,
+      "ci": [
+        -1.9167214159929638,
+        4.929628881933782
+      ],
+      "pval": 0.42590960112093523,
+      "significant": false
+    }
+  ],
+  "n_significant": 1
+}
