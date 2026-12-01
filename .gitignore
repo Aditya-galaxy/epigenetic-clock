@@ -5,3 +5,9 @@ __pycache__/
 .DS_Store
 data/
 .venv/
+
+# data/ holds multi-hundred-megabyte GEO series matrices and stays out of the repository.
+# The deconvolution reference is the exception: it is a 44 KB derived table of 600 marker probes
+# by 6 cell types, and committing it means the cell-composition step is reproducible without
+# first downloading 128 MB and rebuilding it.
+!data/cell_reference.csv

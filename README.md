@@ -293,6 +293,123 @@ The two most used clocks in the field agree on about a quarter of the people the
 ageing, and on the younger cohort rather less. DamAge and AdaptAge correlate at r = -0.62 with
 each other, which is by design: they were built to separate damaging from adaptive change.
 
+## One process measured noisily, or different biology?
+
+This is the discriminating question behind Figure 1b of Belsky and Ryan (*Nat Med* 2026): an
+intervention can move a clock through aging biology, or through other biology the clock also
+responds to. The two worlds make opposite predictions about how the clocks hang together.
+
+`scripts/ensemble_test.py` runs four tests on the clocks that each claim to estimate biological
+age: Horvath, Hannum, PhenoAge and CausAge. **DamAge and AdaptAge are excluded from the primary
+set and reported separately**, because Ying et al. built them to separate damaging from adaptive
+change and they correlate at about -0.6 by construction. Including them rejects unidimensionality
+for a reason that is designed in rather than discovered. That choice was made before the result
+was seen.
+
+| Test | GSE40279 (n=656) | GSE41169 (n=89) |
+|---|---|---|
+| Variance explained by the first component | 67.2% | 65.0% |
+| Components retained by parallel analysis | **1** | **1** |
+| Tetrad differences violated (bootstrap CI excludes zero) | **2 of 3** | 1 of 3 |
+| Loading congruence across cohorts (Tucker's phi) | **+0.997** | |
+
+**There is one dominant, highly replicable dimension.** Parallel analysis retains a single
+component in both cohorts, and the loading pattern is almost identical across them (phi = 0.997,
+loadings all between 0.45 and 0.54). On that evidence the clocks are not measuring four different
+things.
+
+**But it is not a clean single factor, and averaging does not help.** The rank-one structure that
+a single latent factor implies is rejected by the tetrad test in the larger cohort. And on the one
+external contrast available, averaging the clocks buys nothing:
+
+| | Cohen's d, 33 controls vs 56 schizophrenia patients |
+|---|---:|
+| Horvath | -0.395 |
+| Hannum | -0.276 |
+| PhenoAge | -0.219 |
+| CausAge | -0.441 |
+| **Ensemble (mean of z-scores)** | **-0.415** (p = 0.062) |
+| Gap over the median single clock | +0.080 [-0.094, +0.215] |
+
+Under one-process-plus-independent-noise, averaging four indicators should cancel error and lift
+the effect size. The interval includes zero, so no gain is detectable. **This is underpowered**:
+n = 89 at d around 0.4, and the interval is also consistent with a gain of +0.2, so this rules
+little out on its own. It is reported because it was pre-specified, not because it settles
+anything.
+
+**What would explain the combination.** A strong shared dimension that averaging cannot sharpen
+would be what you see if the shared variance were not independent error around a true aging
+signal but **common method variance**: the same array, the same tissue, the same preprocessing,
+and above all the same leukocyte-composition confounding entering every clock. That was the
+hypothesis when this section was first written. It is testable, and it is wrong.
+
+### Testing it: leukocyte composition, estimated from purified cells
+
+`scripts/build_cell_reference.py` builds a deconvolution reference from Reinius et al. (2012),
+who profiled purified leukocyte populations on the same 450K platform as both cohorts
+(GSE35069). Building it from the source accession rather than importing an R package keeps the
+chain reproducible. `scripts/estimate_cell_composition.py` then solves for each sample's cell
+proportions by non-negative least squares, which is Houseman's constrained projection.
+
+The estimates validate before they are used:
+
+| Check | Result |
+|---|---|
+| Reference study's own whole blood (n=6) | Gran 56%, CD4T 17%, Mono 7%, CD8T 7%, NK 7%, Bcell 6% |
+| Raw weight sum, never constrained to 1 | **1.009** (whole blood), 1.015 and 0.989 (cohorts) |
+| Relative reconstruction residual | 0.05 to 0.07 |
+| Granulocytes rise with age (expected) | r = +0.122, p = 0.002 (GSE40279) |
+| CD8 T cells fall with age (expected) | r = -0.175, p = 6e-06 |
+| B cells fall with age (expected) | r = -0.256, p = 3e-11 |
+
+Known age associations are recovered with the right signs without being fitted for, and the
+weights sum to one without being made to.
+
+### The result: the hypothesis was wrong, and something more useful is true
+
+| | PC1 variance | Tetrads violated |
+|---|---|---|
+| Unadjusted, GSE40279 | 67.2% | **2 of 3** |
+| Cell-adjusted, GSE40279 | **66.9%** | **0 of 3** |
+| Unadjusted, GSE41169 | 65.0% | 1 of 3 |
+| Cell-adjusted, GSE41169 | **69.2%** | **0 of 3** |
+
+**The common factor is not cell composition.** PC1 moves by 0.3 points in the larger cohort.
+The prediction that it would shrink is refuted.
+
+**But cell composition was what broke the single-factor structure.** Every tetrad violation
+disappears after adjustment, in both cohorts. Composition was contributing a second, smaller
+dimension on top of the common factor. Once it is removed, the four clocks behave as noisy
+measures of exactly one latent quantity.
+
+### What this does to a reported finding
+
+The group comparison in `clock_choice_flips` becomes a worked example. Welch tests, 33 patients
+against 56 controls:
+
+| Clock | Unadjusted | Cell-adjusted |
+|---|---|---|
+| Horvath | +1.51 y, p = 0.075 | +1.27 y, p = 0.119 |
+| Hannum | +1.13 y, p = 0.191 | +0.60 y, p = 0.421 |
+| PhenoAge | +1.08 y, p = 0.285 | +0.68 y, p = 0.465 |
+| **CausAge** | **+1.84 y, p = 0.031** | **+1.40 y, p = 0.082** |
+
+Every estimate shrinks, and the one result that cleared p < 0.05 no longer does. A paper
+reporting CausAge alone would have claimed accelerated ageing in schizophrenia; the claim does
+not survive adjustment for who was in the blood tube.
+
+**This is not the same as calling it an artefact.** Immune composition shifts with age are part
+of ageing, not only a technical nuisance, so cell proportion is partly a mediator and not purely
+a confounder. Adjusting for it removes real ageing signal along with any contamination. The
+honest reading is that the finding is **attributable to composition**, and whether that
+composition change is itself ageing is a separate question this design cannot settle. What it
+does establish is that the result is not independent of composition, which is the arm of Belsky
+and Ryan's Figure 1b that the commentary warns about.
+
+**With DamAge and AdaptAge included**, parallel analysis retains 2 components and 27 of 45 tetrads
+are violated in GSE40279, as expected from their construction. The pre-specified exclusion was
+the right call.
+
 ## Does that disagreement change an answer?
 
 `scripts/clock_choice_flips.py` asks it directly. GSE41169 holds 33 controls and 56 schizophrenia
