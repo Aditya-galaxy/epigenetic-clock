@@ -181,6 +181,44 @@ and avoids silently flipping a sign. 3,870 of 4,641 instruments were present in 
 and harmonisation removed more, so the conventional clocks fall from 55-72% instrumented to
 45-51% tested.
 
+## Two controls, and what they do to the result above
+
+The lifespan enrichment is circular, so it settles nothing. Two further outcomes test it from
+outside: type 2 diabetes (Xue et al. 2018, GCST006867), which is **not** among Ying et al.'s eight
+outcomes, and adult height (Wood et al. and UK Biobank, GCST006901), which is not an ageing
+phenotype at all and is here as a negative control.
+
+| Outcome | MR-selected | Conventional-only | Fisher | Ratio |
+|---|---:|---:|---:|---:|
+| Parental lifespan *(selected on)* | 0.091 | 0.044 | **0.0017** | 2.07x |
+| Type 2 diabetes | 0.189 | 0.165 | 0.40 | 1.15x |
+| **Height (negative control)** | **0.514** | **0.470** | 0.30 | 1.09x |
+
+Rates are the fraction of tested CpGs with nominal p < 0.05, against 0.05 expected under the null.
+
+**Over half of these CpGs show a causal association with height**, and 446 of them survive FDR.
+Height is not an ageing phenotype, so this is not a result about ageing. The rate tracks the power
+of the outcome GWAS and nothing else: 0.09 for lifespan, whose per-SNP effects are tiny, 0.19 for
+type 2 diabetes, 0.51 for height.
+
+The reason is the instrument count. 64% of tested CpGs have exactly one usable instrument, and a
+one-instrument Wald ratio has the same p-value as the SNP-outcome association itself. So "causal
+CpG" collapses into "this locus associates with the outcome", which in a well-powered GWAS of a
+polygenic trait is a large share of genomically active loci. That is pleiotropy detection, not
+causal inference about methylation.
+
+**What survives.** The MR-selected advantage is 2.07x on the outcome Ying et al. selected on, and
+1.15x and 1.09x on the two they did not, neither significant. The advantage does not generalise
+beyond the selection set. That part is not circular, because neither control outcome is in their
+eight.
+
+**What this is not.** It is not evidence that their selection is wrong. Ying et al. used Bonferroni
+correction plus colocalization at PP.H4 > 70% plus Egger intercept screening; the pipeline here
+uses Benjamini-Hochberg and none of those. So the honest conclusion is narrower and more useful:
+**naive epigenome-wide MR, without colocalization, is uninformative about causal CpGs**, because it
+says yes to half of them for a trait chosen precisely because it should say no. If anything this is
+an argument that their colocalization step is doing the work.
+
 ## Data
 
 Public Illumina 450K methylation arrays from GEO, both whole blood:
