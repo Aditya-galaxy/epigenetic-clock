@@ -293,6 +293,65 @@ The two most used clocks in the field agree on about a quarter of the people the
 ageing, and on the younger cohort rather less. DamAge and AdaptAge correlate at r = -0.62 with
 each other, which is by design: they were built to separate damaging from adaptive change.
 
+## One process measured noisily, or different biology?
+
+This is the discriminating question behind Figure 1b of Belsky and Ryan (*Nat Med* 2026): an
+intervention can move a clock through aging biology, or through other biology the clock also
+responds to. The two worlds make opposite predictions about how the clocks hang together.
+
+`scripts/ensemble_test.py` runs four tests on the clocks that each claim to estimate biological
+age: Horvath, Hannum, PhenoAge and CausAge. **DamAge and AdaptAge are excluded from the primary
+set and reported separately**, because Ying et al. built them to separate damaging from adaptive
+change and they correlate at about -0.6 by construction. Including them rejects unidimensionality
+for a reason that is designed in rather than discovered. That choice was made before the result
+was seen.
+
+| Test | GSE40279 (n=656) | GSE41169 (n=89) |
+|---|---|---|
+| Variance explained by the first component | 67.2% | 65.0% |
+| Components retained by parallel analysis | **1** | **1** |
+| Tetrad differences violated (bootstrap CI excludes zero) | **2 of 3** | 1 of 3 |
+| Loading congruence across cohorts (Tucker's phi) | **+0.997** | |
+
+**There is one dominant, highly replicable dimension.** Parallel analysis retains a single
+component in both cohorts, and the loading pattern is almost identical across them (phi = 0.997,
+loadings all between 0.45 and 0.54). On that evidence the clocks are not measuring four different
+things.
+
+**But it is not a clean single factor, and averaging does not help.** The rank-one structure that
+a single latent factor implies is rejected by the tetrad test in the larger cohort. And on the one
+external contrast available, averaging the clocks buys nothing:
+
+| | Cohen's d, 33 controls vs 56 schizophrenia patients |
+|---|---:|
+| Horvath | -0.395 |
+| Hannum | -0.276 |
+| PhenoAge | -0.219 |
+| CausAge | -0.441 |
+| **Ensemble (mean of z-scores)** | **-0.415** (p = 0.062) |
+| Gap over the median single clock | +0.080 [-0.094, +0.215] |
+
+Under one-process-plus-independent-noise, averaging four indicators should cancel error and lift
+the effect size. The interval includes zero, so no gain is detectable. **This is underpowered**:
+n = 89 at d around 0.4, and the interval is also consistent with a gain of +0.2, so this rules
+little out on its own. It is reported because it was pre-specified, not because it settles
+anything.
+
+**What would explain the combination.** A strong shared dimension that averaging cannot sharpen
+is what you would see if the shared variance is not independent error around a true aging signal
+but **common method variance**: the same array, the same tissue, the same preprocessing, and above
+all the same leukocyte-composition confounding entering every clock. Averaging cancels independent
+error; it does not cancel a confounder all four share. That would put the common factor partly in
+the red "other biology" arm of Figure 1b rather than the blue one.
+
+This is a hypothesis the data here is consistent with, not a result. The direct test is to
+recompute age acceleration with estimated cell proportions regressed out and ask whether the first
+component shrinks. That needs cell-composition estimates this repository does not yet produce.
+
+**With DamAge and AdaptAge included**, parallel analysis retains 2 components and 27 of 45 tetrads
+are violated in GSE40279, as expected from their construction. The pre-specified exclusion was
+the right call.
+
 ## Does that disagreement change an answer?
 
 `scripts/clock_choice_flips.py` asks it directly. GSE41169 holds 33 controls and 56 schizophrenia
