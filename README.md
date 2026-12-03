@@ -382,6 +382,41 @@ disappears after adjustment, in both cohorts. Composition was contributing a sec
 dimension on top of the common factor. Once it is removed, the four clocks behave as noisy
 measures of exactly one latent quantity.
 
+### How much does the combined score actually move? Less than the structure result implies
+
+The structure result above invites a stronger claim than it can carry: that a factor built
+without adjusting for composition is substantially a composition factor. `scripts/factor_divergence.py`
+tests that directly, by building the combined score both ways on the same people. Score A follows
+the order used by Voloshchuk et al.: residualise each clock on chronological age, then one-factor
+analysis. Score B residualises on age and estimated cell proportions first, then runs the same
+analysis. Both use principal-axis factoring with Bartlett scores, implemented here rather than
+imported.
+
+| Clock set | Cohort | n | r between scores | Quintile changes | Top-decile Jaccard |
+|---|---|---:|---:|---:|---:|
+| Four | GSE40279 | 656 | **0.963** [0.952, 0.971] | **31%** | 0.67 |
+| Four | GSE41169 | 89 | 0.943 [0.899, 0.969] | 34% | 0.80 |
+| Six | GSE40279 | 656 | 0.953 [0.940, 0.964] | 34% | 0.61 |
+| Six | GSE41169 | 89 | 0.942 [0.897, 0.968] | **42%** | 0.50 |
+
+**The strong claim is not supported, and is withdrawn.** The two scores correlate at 0.94 to
+0.96, and the loadings barely move: in GSE40279 no loading shifts by more than 0.055. A factor
+built without composition adjustment is not mostly a composition factor. Any population-level
+association estimated from one score would be close to the same estimated from the other, so the
+Cebu analysis's conclusions are not threatened by where it placed the adjustment.
+
+**What survives is narrower and about individuals, not populations.** The mean absolute shift is
+0.22 to 0.27 standard deviations and the maximum exceeds a full standard deviation. Between 31%
+and 42% of people change quintile depending on which score is used, and the "fastest ageing" top
+decile overlaps by as little as 0.50. Aggregate stability and individual stability are different
+properties, and a correlation of 0.96 conceals a third of people moving a rank band.
+
+So the defensible statement is: **a combined epigenetic clock score is robust enough for
+population association and not robust enough to rank individuals**, unless composition is handled
+before the factor rather than after. That bears on any use that sorts people, a clinical
+high-risk group or a public leaderboard included, and not on the regression use the Cebu paper
+makes of it.
+
 ### What this does to a reported finding
 
 The group comparison in `clock_choice_flips` becomes a worked example. Welch tests, 33 patients

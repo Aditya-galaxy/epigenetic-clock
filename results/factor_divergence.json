@@ -1,0 +1,128 @@
+{
+  "primary_four": {
+    "clocks": [
+      "Horvathv1",
+      "Hannum",
+      "PhenoAge",
+      "YingCausAge"
+    ],
+    "GSE40279": {
+      "n": 656,
+      "pearson_r": 0.963119527267,
+      "spearman_r": 0.948076725251,
+      "r_boot_ci": [
+        0.951690613056,
+        0.971421746541
+      ],
+      "mean_abs_z_shift": 0.21516004663,
+      "max_abs_z_shift": 0.967735332188,
+      "fraction_changing_quintile": 0.3125,
+      "top_decile_jaccard": 0.670886075949,
+      "loadings_age_only": {
+        "Horvathv1": 0.78129214913,
+        "Hannum": 0.764278526566,
+        "PhenoAge": 0.720095727339,
+        "YingCausAge": 0.733214543747
+      },
+      "loadings_cell_adjusted": {
+        "Horvathv1": 0.787418024392,
+        "Hannum": 0.746951497777,
+        "PhenoAge": 0.70909983657,
+        "YingCausAge": 0.746671012779
+      }
+    },
+    "GSE41169": {
+      "n": 89,
+      "pearson_r": 0.94329383377,
+      "spearman_r": 0.917807286347,
+      "r_boot_ci": [
+        0.898590638054,
+        0.969247154903
+      ],
+      "mean_abs_z_shift": 0.270436703732,
+      "max_abs_z_shift": 0.865985185712,
+      "fraction_changing_quintile": 0.337078651685,
+      "top_decile_jaccard": 0.8,
+      "loadings_age_only": {
+        "Horvathv1": 0.600500138224,
+        "Hannum": 0.717842370866,
+        "PhenoAge": 0.849396855049,
+        "YingCausAge": 0.75283033487
+      },
+      "loadings_cell_adjusted": {
+        "Horvathv1": 0.639819670543,
+        "Hannum": 0.800552330682,
+        "PhenoAge": 0.826184606662,
+        "YingCausAge": 0.804442252472
+      }
+    }
+  },
+  "all_six": {
+    "clocks": [
+      "Horvathv1",
+      "Hannum",
+      "PhenoAge",
+      "YingCausAge",
+      "YingDamAge",
+      "YingAdaptAge"
+    ],
+    "GSE40279": {
+      "n": 656,
+      "pearson_r": 0.953185599935,
+      "spearman_r": 0.934867277252,
+      "r_boot_ci": [
+        0.940074981854,
+        0.963938689937
+      ],
+      "mean_abs_z_shift": 0.24355351693,
+      "max_abs_z_shift": 1.04259201532,
+      "fraction_changing_quintile": 0.33993902439,
+      "top_decile_jaccard": 0.609756097561,
+      "loadings_age_only": {
+        "Horvathv1": 0.732011306655,
+        "Hannum": 0.734373395295,
+        "PhenoAge": 0.747174266525,
+        "YingCausAge": 0.770564554276,
+        "YingDamAge": 0.623969590895,
+        "YingAdaptAge": -0.0431038049968
+      },
+      "loadings_cell_adjusted": {
+        "Horvathv1": 0.758258397126,
+        "Hannum": 0.717634834018,
+        "PhenoAge": 0.719822798879,
+        "YingCausAge": 0.805204485872,
+        "YingDamAge": 0.570114507274,
+        "YingAdaptAge": 0.0500004010607
+      }
+    },
+    "GSE41169": {
+      "n": 89,
+      "pearson_r": 0.942233464209,
+      "spearman_r": 0.916053796391,
+      "r_boot_ci": [
+        0.896799183712,
+        0.968024996898
+      ],
+      "mean_abs_z_shift": 0.261833729131,
+      "max_abs_z_shift": 0.883355296671,
+      "fraction_changing_quintile": 0.415730337079,
+      "top_decile_jaccard": 0.5,
+      "loadings_age_only": {
+        "Horvathv1": 0.663668210991,
+        "Hannum": 0.612508032352,
+        "PhenoAge": 0.784086760368,
+        "YingCausAge": 0.782410204783,
+        "YingDamAge": 0.745260092584,
+        "YingAdaptAge": -0.212141746435
+      },
+      "loadings_cell_adjusted": {
+        "Horvathv1": 0.686982205299,
+        "Hannum": 0.71341039689,
+        "PhenoAge": 0.807095381034,
+        "YingCausAge": 0.825593821183,
+        "YingDamAge": 0.670051279115,
+        "YingAdaptAge": -0.129787426951
+      }
+    }
+  }
+}
