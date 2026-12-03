@@ -410,6 +410,61 @@ and Ryan's Figure 1b that the commentary warns about.
 are violated in GSE40279, as expected from their construction. The pre-specified exclusion was
 the right call.
 
+## Related work: an independent single-factor result, and where this differs
+
+While this section was being written, Voloshchuk and colleagues published a factor analysis
+of six epigenetic clocks: "Greater than the sum of its parts: Combining epigenetic clocks to
+characterize the association of biological age acceleration and adiposity in young Filipino
+adults", *PLoS One* 2026, PMID 43084648, doi 10.1371/journal.pone.0347070, n = 1,745 from the
+Cebu Longitudinal Health and Nutrition Survey. It asks the same structural question on a much
+larger and entirely different sample, so it is worth setting the two side by side rather than
+ignoring it.
+
+**It agrees on the headline, from a different population.**
+
+| | Cebu (PLoS One 2026) | Here |
+|---|---|---|
+| Sample | 1,745 Filipino adults, 21.7 ± 0.3 years | 656 and 89, wide age range |
+| Clocks | 6, in PC and non-PC form | 4 primary, 6 in sensitivity |
+| Factors retained | **1** | **1** |
+| Basis for that count | eigenvalue > 1 and scree plots | parallel analysis against random data |
+
+Two unrelated cohorts, different clock sets, one dominant factor in both. That is independent
+corroboration and should be read as such.
+
+**It also agrees, without setting out to, that pace clocks are not level clocks.** In their PC
+analysis "all clocks except for DunedinPACE and GrimAge loaded at 0.78 or higher". DunedinPACE
+does not load with the PC level clocks in a 1,745-person cross-section. That is the same split
+seen from the trial side, where CALERIE moved DunedinPACE and not PhenoAge or GrimAge in either
+their original or PC forms, while COSMOS moved PCPhenoAge and PCGrimAge and not DunedinPACE.
+Cross-sectional structure and intervention response point the same way.
+
+**Three things are tested here that are not tested there.**
+
+1. **Unidimensionality is never tested in that paper.** The factor count comes from eigenvalues
+   and scree plots. One eigenvalue above 1 is a weaker claim than a rank-one correlation
+   structure, and the two can come apart. The tetrad test here addresses rank one directly, and
+   rejects it in the larger cohort: 2 of 3 tetrad differences have bootstrap intervals excluding
+   zero.
+2. **Parallel analysis rather than the Kaiser rule.** Retaining components with eigenvalue above
+   1 over-extracts, which is why parallel analysis exists. Both approaches happen to return one
+   factor here, so this is a difference in the strength of the evidence rather than in the
+   answer.
+3. **Cell composition enters at a different point, and the point matters.** In the Cebu analysis,
+   clock values are residualised on chronological age, the factor is built from those residuals,
+   and leukocyte proportions enter later as covariates in the adiposity regressions. The result
+   in the section above is that composition is what breaks the single-factor structure: adjusting
+   for it leaves every tetrad violation gone in both cohorts. If that holds, a factor built from
+   age-residualised-only values is partly a composition factor, and adjusting for proportions in
+   a downstream regression does not remove contamination already built into the factor score.
+
+**Neither study demonstrates the claim in that paper's title.** "Greater than the sum of its
+parts" is shown there as the combination being associated with adiposity, not as the combination
+outperforming any single clock. That comparison is made directly here, and the ensemble shows no
+detectable gain over the median single clock: +0.08, 95% CI [-0.09, +0.22]. That test is
+underpowered at n = 89 and settles nothing on its own, but it is the comparison the phrase
+implies, and it is not made in either paper.
+
 ## Does that disagreement change an answer?
 
 `scripts/clock_choice_flips.py` asks it directly. GSE41169 holds 33 controls and 56 schizophrenia
