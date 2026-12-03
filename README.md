@@ -1,5 +1,24 @@
 # epigenetic-clock
 
+**Do epigenetic clocks measure what they are used for?** Three strands of work on two public blood
+methylation cohorts, GSE40279 (n = 656) and GSE41169 (n = 89). Everything runs from public
+accessions; `reproduce` steps are in the Run section.
+
+| | Strand | Headline |
+|---|---|---|
+| 1 | **Calibration** | A 5.95-year bias that looks like cross-laboratory transfer failure is an age artifact, and it is specific to one clock rather than general |
+| 2 | **Causal selection** | Epigenome-wide Mendelian randomisation calls 51% of clock CpGs causal for adult height, a negative control. Without colocalization, naive EWMR appears close to uninformative |
+| 3 | **Measurement validity** | The clocks agree moderately about individuals, carry one dominant component but not one latent quantity, and a group difference does not survive adjusting for blood cell composition |
+
+Strand 3 and the companion [reporting audit](https://github.com/Aditya-galaxy/clock-reporting-audit)
+are written up as a preprint. Errors found and corrected during the work, including several where a
+result moved against this repository's own hypothesis, are kept in the history rather than quietly
+fixed; the section headings say so.
+
+---
+
+## Strand 1: calibration
+
 **A DNA methylation age clock reads an outside cohort almost six years too old. That looks like a transfer failure. It is not.**
 
 Trained on 656 blood samples and tested on 89 from a different country and laboratory, the clock predicts ages **5.95 years too high** on average. The obvious conclusion is that clocks do not survive a change of lab. Checking the clock against its own training cohort, split by age, says otherwise:
