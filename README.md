@@ -306,6 +306,9 @@ change and they correlate at about -0.6 by construction. Including them rejects 
 for a reason that is designed in rather than discovered. That choice was made before the result
 was seen.
 
+**These four-clock numbers are superseded. Read the eight-clock section below before relying on
+them.** They are kept because the correction is only legible beside what it corrects.
+
 | Test | GSE40279 (n=656) | GSE41169 (n=89) |
 |---|---|---|
 | Variance explained by the first component | 67.2% | 65.0% |
@@ -444,6 +447,57 @@ and Ryan's Figure 1b that the commentary warns about.
 **With DamAge and AdaptAge included**, parallel analysis retains 2 components and 27 of 45 tetrads
 are violated in GSE40279, as expected from their construction. The pre-specified exclusion was
 the right call.
+
+## Eight clocks instead of four, and both conclusions above fall
+
+A one-factor model over four indicators is just-identified: two degrees of freedom, three tetrad
+differences. It is the sharpest test available at that width and it is not a powerful one, which
+was recorded as a limitation above rather than discovered later. `scripts/run_more_clocks.py`
+removes the limitation by running eight published clocks on the same people: four trained on
+chronological age (Horvath multi-tissue, Horvath skin and blood, Hannum, Lin), two on phenotype
+or mortality (PhenoAge, GrimAge version 2), one on rate of change (DunedinPACE), and one selected
+by epigenome-wide Mendelian randomisation (CausAge). That gives twenty degrees of freedom and
+seventy quadruples, so rank one is genuinely at risk.
+
+| Clock set | Cohort | PC1 | Components retained | Tetrads violated |
+|---|---|---:|---:|---:|
+| Four | GSE40279 | 67.2% | **1** | 2 of 3 |
+| Four, cell-adjusted | GSE40279 | 66.9% | **1** | **0 of 3** |
+| **Eight** | GSE40279 | 50.8% | **2** | **113 of 210** |
+| **Eight, cell-adjusted** | GSE40279 | 50.0% | **2** | **112 of 210** |
+| **Eight** | GSE41169 | 47.2% | **2** | 92 of 210 |
+| **Eight, cell-adjusted** | GSE41169 | 49.5% | **2** | 77 of 210 |
+
+**The single factor was an artefact of having four indicators.** With eight, parallel analysis
+retains two components in both cohorts and the first takes about half the variance rather than
+two thirds. The claim above that the clocks behave as noisy measures of one latent quantity does
+not survive a test with enough indicators to reject it.
+
+**Cell composition does not rescue it either.** The finding above, that every tetrad violation
+disappears after adjusting for leukocyte proportions, held across three tetrads. Across 210 it
+moves 113 to 112. Adjustment changed essentially nothing at the width where the test has power,
+so the earlier result was the behaviour of a nearly saturated model rather than evidence that
+composition was the source of the departure.
+
+What survives from the earlier sections is narrower. There is a strong first dimension, about
+half the variance, with loadings that still replicate across cohorts at Tucker's phi 0.932. The
+clocks are clearly not eight unrelated measurements. But "one process measured noisily" is not
+supported, and the question in that section's heading now has a different answer than the section
+gives: more than one thing is being measured.
+
+**The convergence with the Cebu analysis changes meaning too.** Their single-factor solution rests
+on six indicators and the eigenvalue-above-one rule, which over-extracts in one direction and
+under-tests in another. Finding one factor there and two here, with the difference tracking how
+many indicators were available and whether rank one was tested at all, is a reason to doubt
+single-factor solutions for clocks generally rather than a disagreement to adjudicate.
+
+**One artefact caught while building this**, recorded because it would have passed for a
+well-behaved indicator. GrimAge indexes its coefficient table by sub-model name, not by CpG, so
+reading the index returns no CpG sites at all. Every lookup missed, all 1,030 sites were filled
+with column means, and the clock then predicted almost perfectly from the age covariate it is
+handed: r = 0.998 with chronological age on 894,784 filled values. In a factor analysis that would
+have arrived as an unusually clean indicator and loaded hard on the common factor. `model_cpgs()`
+now reads GrimAge's `var` column, and with real methylation it reads r = 0.917.
 
 ## Related work: an independent single-factor result, and where this differs
 

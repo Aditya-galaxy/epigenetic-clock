@@ -1,0 +1,105 @@
+{
+  "clocks": [
+    "Horvathv1",
+    "Horvathv2",
+    "Hannum",
+    "Lin",
+    "PhenoAge",
+    "GrimAgeV2",
+    "DunedinPACE",
+    "YingCausAge"
+  ],
+  "n_cpgs": 2956,
+  "cohorts": {
+    "train": {
+      "n": 656,
+      "per_clock": {
+        "Horvathv1": {
+          "missing_betas_filled": 0,
+          "r_with_age": 0.9183434720662659,
+          "mean_prediction": 61.70268496332192
+        },
+        "Horvathv2": {
+          "missing_betas_filled": 656,
+          "r_with_age": 0.9401871034251695,
+          "mean_prediction": 61.33721480881844
+        },
+        "Hannum": {
+          "missing_betas_filled": 0,
+          "r_with_age": 0.9469937327860061,
+          "mean_prediction": 68.38729605847541
+        },
+        "Lin": {
+          "missing_betas_filled": 0,
+          "r_with_age": 0.931801090893088,
+          "mean_prediction": 64.03506084231581
+        },
+        "PhenoAge": {
+          "missing_betas_filled": 0,
+          "r_with_age": 0.8520562723362349,
+          "mean_prediction": 56.145908652120255
+        },
+        "GrimAgeV2": {
+          "missing_betas_filled": 47232,
+          "r_with_age": 0.9166285257588046,
+          "mean_prediction": 68.45670880442789
+        },
+        "DunedinPACE": {
+          "missing_betas_filled": 0,
+          "r_with_age": 0.11606239033885792,
+          "mean_prediction": 0.7812259850132904
+        },
+        "YingCausAge": {
+          "missing_betas_filled": 656,
+          "r_with_age": 0.9011582530886922,
+          "mean_prediction": 59.94160131086894
+        }
+      }
+    },
+    "test": {
+      "n": 89,
+      "per_clock": {
+        "Horvathv1": {
+          "missing_betas_filled": 24,
+          "r_with_age": 0.9358278040779429,
+          "mean_prediction": 31.757959631779602
+        },
+        "Horvathv2": {
+          "missing_betas_filled": 21,
+          "r_with_age": 0.9595734050102327,
+          "mean_prediction": 28.934761120140596
+        },
+        "Hannum": {
+          "missing_betas_filled": 4,
+          "r_with_age": 0.9370390243914479,
+          "mean_prediction": 32.07463275101696
+        },
+        "Lin": {
+          "missing_betas_filled": 4,
+          "r_with_age": 0.8861020985483943,
+          "mean_prediction": 25.62548183789394
+        },
+        "PhenoAge": {
+          "missing_betas_filled": 24,
+          "r_with_age": 0.9139662708527329,
+          "mean_prediction": 26.320874338325936
+        },
+        "GrimAgeV2": {
+          "missing_betas_filled": 97,
+          "r_with_age": 0.8505485699219877,
+          "mean_prediction": 45.75217136931363
+        },
+        "DunedinPACE": {
+          "missing_betas_filled": 7,
+          "r_with_age": 0.4856923655366095,
+          "mean_prediction": 0.69356125504645
+        },
+        "YingCausAge": {
+          "missing_betas_filled": 38,
+          "r_with_age": 0.921694877637041,
+          "mean_prediction": 24.803799837739625
+        }
+      }
+    }
+  }
+}

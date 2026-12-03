@@ -36,6 +36,7 @@ a finding and would not be one. This choice is made here, before the result is s
 same reason the rest of this work pre-specifies things.
 """
 import argparse
+import hashlib
 import itertools
 import json
 import os
@@ -57,6 +58,17 @@ from src.data import read_metadata
 
 PRIMARY = ["Horvathv1", "Hannum", "PhenoAge", "YingCausAge"]
 BY_DESIGN_OPPOSED = ["YingDamAge", "YingAdaptAge"]
+# Eight clocks, produced by scripts/run_more_clocks.py. A one-factor model over four indicators
+# is just-identified: two degrees of freedom and three tetrad differences, which is the sharpest
+# test available at that width and not a powerful one. Eight gives twenty degrees of freedom and
+# seventy quadruples, so rank one is genuinely at risk of rejection rather than barely testable.
+WIDE = ["Horvathv1", "Horvathv2", "Hannum", "Lin",
+        "PhenoAge", "GrimAgeV2", "DunedinPACE", "YingCausAge"]
+# The wide set lives in its own directory. Four of its clocks share a name with the originals
+# but are not the same numbers: scripts/run_more_clocks.py extracts CpGs differently (GrimAge
+# forced that) and fills missing betas differently. Mixing the two would compare predictions
+# produced by different pipelines without saying so.
+WIDE_DIR = "results/wide"
 COHORTS = {"train": "GSE40279", "test": "GSE41169"}
 TEST_MATRIX = "data/raw/GSE41169_series_matrix.txt.gz"
 SEED = 20261201
@@ -80,10 +92,10 @@ def age_acceleration(df, cells=None):
     return pd.Series(df.predicted.values - X @ beta, index=df.index)
 
 
-def load(cohort, clocks, cells=None):
+def load(cohort, clocks, cells=None, directory="results"):
     out = {}
     for c in clocks:
-        p = f"results/{c}_{cohort}.csv"
+        p = f"{directory}/{c}_{cohort}.csv"
         if not os.path.exists(p):
             sys.exit(f"missing {p}: run scripts/run_published_clocks.py first")
         out[c] = age_acceleration(pd.read_csv(p), cells)
@@ -236,8 +248,13 @@ def main():
     if any(cell_proportions(c) is not None for c in COHORTS):
         variants.append(("_cell_adjusted", True))
 
+    sets = [("primary", PRIMARY, "results"),
+            ("all_six", PRIMARY + BY_DESIGN_OPPOSED, "results")]
+    if all(os.path.exists(f"{WIDE_DIR}/{c}_train.csv") for c in WIDE):
+        sets.append(("wide_eight", WIDE, WIDE_DIR))
+
     for suffix, adjust in variants:
-      for setname, clocks in [("primary", PRIMARY), ("all_six", PRIMARY + BY_DESIGN_OPPOSED)]:
+      for setname, clocks, where in sets:
         setname = setname + suffix
         report[setname] = {}
         load_vecs = {}
@@ -245,12 +262,21 @@ def main():
             cells = cell_proportions(cohort) if adjust else None
             if adjust and cells is None:
                 continue
-            df = load(cohort, clocks, cells)
+            df = load(cohort, clocks, cells, directory=where)
             X = df.values
             obs, thresh, nfac = parallel_analysis(X, args.iter, rng)
             pc1, var1 = loadings(X)
             load_vecs[cohort] = pc1
-            n_tet, viol = tetrad_test(X, clocks, args.boot, rng)
+            # Each set and cohort gets its own stream, derived from the seed and their names.
+            # With one shared generator, adding a clock set shifted how much randomness earlier
+            # sets consumed and changed their bootstrap intervals: a borderline tetrad in the
+            # cell-adjusted primary set flipped between 0 and 1 violations purely from that.
+            # A result must not depend on what else the script happened to compute.
+            # hashlib, not hash(): Python randomises string hashing per process, so hash()
+            # here would make the output differ between runs, which is the opposite of the fix.
+            digest = hashlib.sha256(f"{SEED}|{setname}|{acc}".encode()).digest()
+            sub_rng = np.random.default_rng(int.from_bytes(digest[:8], "big"))
+            n_tet, viol = tetrad_test(X, clocks, args.boot, sub_rng)
             report[setname][acc] = {
                 "n": int(X.shape[0]), "clocks": clocks,
                 "eigenvalues": obs.tolist(),
@@ -268,7 +294,8 @@ def main():
                 load_vecs["train"], load_vecs["test"])
         if os.path.exists(TEST_MATRIX) and "test" in load_vecs:
             report[setname]["external_contrast"] = ensemble_vs_single(
-                load("test", clocks, cell_proportions("test") if adjust else None),
+                load("test", clocks, cell_proportions("test") if adjust else None,
+                     directory=where),
                 groups(TEST_MATRIX), rng, args.boot)
 
     print(f"{'set':24s} {'cohort':10s} {'n':>5s} {'PC1 var':>8s} {'factors':>8s} "
