@@ -9,6 +9,11 @@
     "YingDamAge",
     "YingAdaptAge"
   ],
+  "settings": {
+    "boot": 2000,
+    "parallel_iter": 1000,
+    "seed": 20261201
+  },
   "primary": {
     "GSE40279": {
       "n": 656,
@@ -25,10 +30,10 @@
         0.366447617471
       ],
       "parallel_95th": [
-        1.14065112836,
-        1.05838440669,
-        1.00022210976,
-        0.956036677837
+        1.13913286729,
+        1.05613949669,
+        1.001192168,
+        0.954969883031
       ],
       "n_components_retained": 1,
       "pc1_variance_explained": 0.671562227712,
@@ -38,8 +43,12 @@
         "PhenoAge": 0.49008133102,
         "YingCausAge": 0.494657082297
       },
-      "n_tetrads": 3,
-      "n_tetrad_violations": 2,
+      "n_tetrad_tests": 2,
+      "n_independent_constraints": 2,
+      "n_tetrad_violations_uncorrected": 1,
+      "n_tetrad_violations_fdr": 1,
+      "n_quadruples_violating": 1,
+      "n_quadruples": 1,
       "violations": [
         {
           "quad": [
@@ -50,22 +59,10 @@
           ],
           "diff": 0.0517761945699,
           "ci": [
-            0.00593321700476,
-            0.0938648825637
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "PhenoAge",
-            "YingCausAge"
+            0.00428075782109,
+            0.0930101806367
           ],
-          "diff": -0.0441974731432,
-          "ci": [
-            -0.0808122212862,
-            -0.00123448672521
-          ]
+          "survives_fdr": true
         }
       ]
     },
@@ -84,10 +81,10 @@
         0.295261753535
       ],
       "parallel_95th": [
-        1.38073810906,
-        1.14881945127,
-        0.999893311443,
-        0.876361770221
+        1.38386603347,
+        1.15065706021,
+        0.99725925192,
+        0.877006859129
       ],
       "n_components_retained": 1,
       "pc1_variance_explained": 0.649937735448,
@@ -97,8 +94,12 @@
         "PhenoAge": 0.536960674693,
         "YingCausAge": 0.513099693095
       },
-      "n_tetrads": 3,
-      "n_tetrad_violations": 1,
+      "n_tetrad_tests": 2,
+      "n_independent_constraints": 2,
+      "n_tetrad_violations_uncorrected": 1,
+      "n_tetrad_violations_fdr": 1,
+      "n_quadruples_violating": 1,
+      "n_quadruples": 1,
       "violations": [
         {
           "quad": [
@@ -109,9 +110,10 @@
           ],
           "diff": -0.168649600612,
           "ci": [
-            -0.292894706571,
-            -0.0300866024049
-          ]
+            -0.30569481871,
+            -0.0401572369931
+          ],
+          "survives_fdr": true
         }
       ]
     },
@@ -137,8 +139,8 @@
       "ensemble_p": 0.0618670010297,
       "gap_vs_median_single": 0.0797283909886,
       "gap_ci": [
-        -0.0943167888286,
-        0.21473588707
+        -0.0985007202161,
+        0.223736226221
       ],
       "ensemble_beats_median_single": false
     }
@@ -163,12 +165,12 @@
         0.0999821482222
       ],
       "parallel_95th": [
-        1.18104080014,
-        1.10548735129,
-        1.04995460628,
-        1.00321462029,
-        0.963332746531,
-        0.917104390068
+        1.18186369403,
+        1.10347695911,
+        1.05111682349,
+        1.00371338962,
+        0.964371659926,
+        0.912962022083
       ],
       "n_components_retained": 2,
       "pc1_variance_explained": 0.514681801193,
@@ -180,8 +182,12 @@
         "YingDamAge": 0.410786819623,
         "YingAdaptAge": -0.0418944575997
       },
-      "n_tetrads": 45,
-      "n_tetrad_violations": 27,
+      "n_tetrad_tests": 30,
+      "n_independent_constraints": 9,
+      "n_tetrad_violations_uncorrected": 22,
+      "n_tetrad_violations_fdr": 22,
+      "n_quadruples_violating": 14,
+      "n_quadruples": 15,
       "violations": [
         {
           "quad": [
@@ -192,22 +198,10 @@
           ],
           "diff": 0.0517761945699,
           "ci": [
-            0.00620424422087,
-            0.0932822817601
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "PhenoAge",
-            "YingCausAge"
+            0.00560110829487,
+            0.0926010664543
           ],
-          "diff": -0.0441974731432,
-          "ci": [
-            -0.0820925471019,
-            -0.00114725369178
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -218,9 +212,10 @@
           ],
           "diff": 0.0938048873903,
           "ci": [
-            0.0302539196628,
-            0.15955767264
-          ]
+            0.030831213599,
+            0.162598085694
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -231,9 +226,10 @@
           ],
           "diff": 0.100462693079,
           "ci": [
-            0.043225663816,
-            0.158975807191
-          ]
+            0.0428288824977,
+            0.159135269236
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -244,9 +240,10 @@
           ],
           "diff": -0.0930550600336,
           "ci": [
-            -0.151178264392,
-            -0.0344173911492
-          ]
+            -0.151893841142,
+            -0.0315608085834
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -257,9 +254,10 @@
           ],
           "diff": 0.0978284726181,
           "ci": [
-            0.0355923830707,
-            0.157078246356
-          ]
+            0.0333680339683,
+            0.159750282172
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -270,9 +268,10 @@
           ],
           "diff": 0.135895779532,
           "ci": [
-            0.0876600668772,
-            0.180629354325
-          ]
+            0.090328865936,
+            0.179783193933
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -283,9 +282,10 @@
           ],
           "diff": -0.411327701397,
           "ci": [
-            -0.480631984134,
-            -0.331941180809
-          ]
+            -0.478443334841,
+            -0.328514893604
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -296,9 +296,10 @@
           ],
           "diff": -0.445588321157,
           "ci": [
-            -0.498431077158,
-            -0.386161831431
-          ]
+            -0.500494888736,
+            -0.387323630046
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -309,22 +310,10 @@
           ],
           "diff": 0.086841886916,
           "ci": [
-            0.0458543292609,
-            0.126654182756
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "PhenoAge",
-            "YingCausAge",
-            "YingDamAge"
+            0.0478828383741,
+            0.124223544216
           ],
-          "diff": 0.0909761475563,
-          "ci": [
-            0.0451342148234,
-            0.133979696566
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -335,22 +324,10 @@
           ],
           "diff": 0.0662007456145,
           "ci": [
-            0.0205820093713,
-            0.1102377226
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "PhenoAge",
-            "YingCausAge",
-            "YingAdaptAge"
+            0.0196451872704,
+            0.110711339139
           ],
-          "diff": -0.0905346545439,
-          "ci": [
-            -0.146242676303,
-            -0.0331455903191
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -361,9 +338,10 @@
           ],
           "diff": -0.329461499017,
           "ci": [
-            -0.379653771771,
-            -0.26611094329
-          ]
+            -0.378382189833,
+            -0.266045674716
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -374,22 +352,10 @@
           ],
           "diff": -0.412531492558,
           "ci": [
-            -0.471297147846,
-            -0.338064308353
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "PhenoAge",
-            "YingDamAge",
-            "YingAdaptAge"
+            -0.472002257277,
+            -0.338873591437
           ],
-          "diff": -0.0830699935412,
-          "ci": [
-            -0.126381713663,
-            -0.0354600113966
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -400,9 +366,10 @@
           ],
           "diff": -0.406398584211,
           "ci": [
-            -0.454902861922,
-            -0.337023640769
-          ]
+            -0.454880272571,
+            -0.335247801774
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -413,9 +380,10 @@
           ],
           "diff": -0.449864663301,
           "ci": [
-            -0.510823709782,
-            -0.368215471536
-          ]
+            -0.510638258157,
+            -0.368412426444
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -426,9 +394,10 @@
           ],
           "diff": 0.0845608604686,
           "ci": [
-            0.0332931861998,
-            0.130381532081
-          ]
+            0.0321522516106,
+            0.13372333125
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -439,9 +408,10 @@
           ],
           "diff": 0.0694591206496,
           "ci": [
-            0.0232708772331,
-            0.116167404357
-          ]
+            0.0216685049552,
+            0.113874327951
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -452,9 +422,10 @@
           ],
           "diff": -0.346645131439,
           "ci": [
-            -0.393935102844,
-            -0.296250878743
-          ]
+            -0.392469314207,
+            -0.295205052686
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -465,9 +436,10 @@
           ],
           "diff": -0.390399158143,
           "ci": [
-            -0.45507668357,
-            -0.31290641156
-          ]
+            -0.455655875488,
+            -0.310897453957
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -478,9 +450,10 @@
           ],
           "diff": -0.377914481026,
           "ci": [
-            -0.425465527875,
-            -0.327437461685
-          ]
+            -0.425046192398,
+            -0.329687062152
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -491,9 +464,10 @@
           ],
           "diff": -0.375035641873,
           "ci": [
-            -0.446011542493,
-            -0.294193301897
-          ]
+            -0.449332100062,
+            -0.294531161568
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -504,9 +478,10 @@
           ],
           "diff": -0.399503796636,
           "ci": [
-            -0.468501700322,
-            -0.309281178871
-          ]
+            -0.46844191378,
+            -0.309763287632
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -517,22 +492,10 @@
           ],
           "diff": -0.337013358634,
           "ci": [
-            -0.400507647447,
-            -0.256502534435
-          ]
-        },
-        {
-          "quad": [
-            "PhenoAge",
-            "YingCausAge",
-            "YingDamAge",
-            "YingAdaptAge"
+            -0.399480826875,
+            -0.249752094044
           ],
-          "diff": 0.0624904380024,
-          "ci": [
-            0.0148194665613,
-            0.107784996389
-          ]
+          "survives_fdr": true
         }
       ]
     },
@@ -555,12 +518,12 @@
         0.114994569191
       ],
       "parallel_95th": [
-        1.52171414025,
-        1.2854596235,
-        1.12763272826,
-        1.0075173995,
-        0.891336661703,
-        0.772169537719
+        1.51428417758,
+        1.28002141711,
+        1.12620680071,
+        1.00566949999,
+        0.893985516983,
+        0.775043165777
       ],
       "n_components_retained": 2,
       "pc1_variance_explained": 0.519783280914,
@@ -572,8 +535,12 @@
         "YingDamAge": 0.457779884406,
         "YingAdaptAge": -0.159088510696
       },
-      "n_tetrads": 45,
-      "n_tetrad_violations": 22,
+      "n_tetrad_tests": 30,
+      "n_independent_constraints": 9,
+      "n_tetrad_violations_uncorrected": 16,
+      "n_tetrad_violations_fdr": 16,
+      "n_quadruples_violating": 10,
+      "n_quadruples": 15,
       "violations": [
         {
           "quad": [
@@ -584,9 +551,10 @@
           ],
           "diff": -0.168649600612,
           "ci": [
-            -0.297082431859,
-            -0.0332549296365
-          ]
+            -0.299960673218,
+            -0.0331509514477
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -597,22 +565,10 @@
           ],
           "diff": -0.178169858647,
           "ci": [
-            -0.31532126492,
-            -0.0207822062439
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "PhenoAge",
-            "YingDamAge"
+            -0.315405471462,
+            -0.0173662845399
           ],
-          "diff": -0.206270488958,
-          "ci": [
-            -0.333789002087,
-            -0.0416531155887
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -623,35 +579,10 @@
           ],
           "diff": -0.0918680128212,
           "ci": [
-            -0.158088116919,
-            -0.016614388303
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "PhenoAge",
-            "YingAdaptAge"
+            -0.159395548919,
+            -0.0156869481066
           ],
-          "diff": 0.199038120392,
-          "ci": [
-            0.0242248919154,
-            0.332380773201
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "YingCausAge",
-            "YingAdaptAge"
-          ],
-          "diff": 0.181087733845,
-          "ci": [
-            0.0326978570266,
-            0.295355830809
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -662,9 +593,10 @@
           ],
           "diff": -0.325300812497,
           "ci": [
-            -0.462956085555,
-            -0.115581231574
-          ]
+            -0.467117212466,
+            -0.117962486759
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -675,22 +607,10 @@
           ],
           "diff": -0.17951604733,
           "ci": [
-            -0.31159251244,
-            -0.013619886217
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "YingDamAge",
-            "YingAdaptAge"
+            -0.315571591539,
+            -0.00772762485699
           ],
-          "diff": 0.145784765167,
-          "ci": [
-            0.0251664007086,
-            0.241627782162
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -701,9 +621,10 @@
           ],
           "diff": -0.291873047983,
           "ci": [
-            -0.418101748798,
-            -0.111811411088
-          ]
+            -0.413162747918,
+            -0.113911415592
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -714,9 +635,10 @@
           ],
           "diff": -0.221501369469,
           "ci": [
-            -0.361403870416,
-            -0.0506697045778
-          ]
+            -0.365571391105,
+            -0.0479335812547
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -727,9 +649,10 @@
           ],
           "diff": -0.35298430858,
           "ci": [
-            -0.471119477425,
-            -0.173281531008
-          ]
+            -0.468437627355,
+            -0.176368762585
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -740,9 +663,10 @@
           ],
           "diff": -0.262777546532,
           "ci": [
-            -0.406497755155,
-            -0.0841642742351
-          ]
+            -0.399726146492,
+            -0.0768578361684
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -753,22 +677,10 @@
           ],
           "diff": 0.207411243716,
           "ci": [
-            0.0469697003202,
-            0.351331012327
-          ]
-        },
-        {
-          "quad": [
-            "Hannum",
-            "PhenoAge",
-            "YingCausAge",
-            "YingAdaptAge"
+            0.0610052571943,
+            0.356480675973
           ],
-          "diff": -0.116803616662,
-          "ci": [
-            -0.18975139239,
-            -0.0325688122859
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -779,9 +691,10 @@
           ],
           "diff": -0.439053861964,
           "ci": [
-            -0.525320537344,
-            -0.302303544995
-          ]
+            -0.522678123239,
+            -0.300692036751
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -792,22 +705,10 @@
           ],
           "diff": -0.536128741179,
           "ci": [
-            -0.62998702154,
-            -0.374325181524
-          ]
-        },
-        {
-          "quad": [
-            "Hannum",
-            "PhenoAge",
-            "YingDamAge",
-            "YingAdaptAge"
+            -0.63127082432,
+            -0.370048964518
           ],
-          "diff": -0.0970748792149,
-          "ci": [
-            -0.167544660392,
-            -0.0244951436039
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -818,9 +719,10 @@
           ],
           "diff": -0.3244745728,
           "ci": [
-            -0.459908905906,
-            -0.135070504613
-          ]
+            -0.460562286479,
+            -0.144035565253
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -831,9 +733,10 @@
           ],
           "diff": -0.429842754492,
           "ci": [
-            -0.54512062898,
-            -0.241070981725
-          ]
+            -0.544053926968,
+            -0.241489707583
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -844,9 +747,10 @@
           ],
           "diff": -0.376704994656,
           "ci": [
-            -0.493948007028,
-            -0.201800999384
-          ]
+            -0.493409624739,
+            -0.20556711513
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -857,9 +761,10 @@
           ],
           "diff": -0.367500502535,
           "ci": [
-            -0.482723002655,
-            -0.1969212437
-          ]
+            -0.478275854841,
+            -0.194419192728
+          ],
+          "survives_fdr": true
         }
       ]
     },
@@ -887,8 +792,3189 @@
       "ensemble_p": 0.0576851765002,
       "gap_vs_median_single": 0.174663844757,
       "gap_ci": [
-        -0.0965458247876,
-        0.335385136609
+        -0.0897329152619,
+        0.333052549433
+      ],
+      "ensemble_beats_median_single": false
+    }
+  },
+  "wide_seven": {
+    "GSE40279": {
+      "n": 656,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge"
+      ],
+      "eigenvalues": [
+        3.83366057121,
+        1.02614198855,
+        0.574932412322,
+        0.473871726171,
+        0.405705049306,
+        0.35445264854,
+        0.331235603903
+      ],
+      "parallel_95th": [
+        1.19758458773,
+        1.1245840888,
+        1.07047165912,
+        1.0253847565,
+        0.986002319522,
+        0.944719081815,
+        0.897280126545
+      ],
+      "n_components_retained": 1,
+      "pc1_variance_explained": 0.547665795887,
+      "pc1_loadings": {
+        "Horvathv1": 0.424768537296,
+        "Horvathv2": 0.40806292683,
+        "Hannum": 0.419523357164,
+        "Lin": 0.380149076533,
+        "PhenoAge": 0.395120484973,
+        "DunedinPACE": 0.150995048317,
+        "YingCausAge": 0.391948297119
+      },
+      "n_tetrad_tests": 70,
+      "n_independent_constraints": 14,
+      "n_tetrad_violations_uncorrected": 29,
+      "n_tetrad_violations_fdr": 21,
+      "n_quadruples_violating": 22,
+      "n_quadruples": 35,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "Lin"
+          ],
+          "diff": 0.0549923402798,
+          "ci": [
+            0.00597142734588,
+            0.102964386245
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.048510743587,
+          "ci": [
+            0.00670666009965,
+            0.0900598536143
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0660860232743,
+          "ci": [
+            -0.109343177777,
+            -0.0222455803358
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.151349880422,
+          "ci": [
+            0.0927798738477,
+            0.20256952146
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.159058021679,
+          "ci": [
+            0.0993054836103,
+            0.216297662686
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.053929373108,
+          "ci": [
+            0.00598087283668,
+            0.104198910777
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0656405389985,
+          "ci": [
+            -0.105961805733,
+            -0.0225685502163
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0491115696911,
+          "ci": [
+            -0.0884983596773,
+            -0.0127850511888
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0617629176652,
+          "ci": [
+            -0.119344288071,
+            -0.00947412972225
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.114497446181,
+          "ci": [
+            0.0641948134105,
+            0.162611032222
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.144639733482,
+          "ci": [
+            0.0907777340646,
+            0.200187717032
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0517761945699,
+          "ci": [
+            0.00583904895879,
+            0.0922075006492
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.169561078583,
+          "ci": [
+            0.116042197148,
+            0.218882121907
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.150476594182,
+          "ci": [
+            0.0937820052963,
+            0.206520139714
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.093577121751,
+          "ci": [
+            0.0480269909997,
+            0.138174780384
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.129983897417,
+          "ci": [
+            -0.17650171813,
+            -0.0836228533191
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0444883204267,
+          "ci": [
+            -0.0800613939995,
+            -0.00453215914387
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.122310921263,
+          "ci": [
+            0.0787383234891,
+            0.168408178119
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.142304667177,
+          "ci": [
+            0.0873114752502,
+            0.196646218805
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0720470847542,
+          "ci": [
+            0.0200334183444,
+            0.125633890979
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.134532178248,
+          "ci": [
+            0.092578467827,
+            0.17727610051
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.109681915093,
+          "ci": [
+            0.0571256909933,
+            0.160126820967
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0512342020623,
+          "ci": [
+            0.00564191574879,
+            0.101075362524
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.131001586773,
+          "ci": [
+            -0.186368553574,
+            -0.076887769716
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.155593408599,
+          "ci": [
+            0.109039732106,
+            0.200642567662
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.107919990679,
+          "ci": [
+            0.0633623910634,
+            0.154077605008
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0635793893502,
+          "ci": [
+            0.00289904868348,
+            0.126155140934
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.107158967018,
+          "ci": [
+            -0.16559324705,
+            -0.05509540333
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.0859422084651,
+          "ci": [
+            -0.136231541135,
+            -0.0399296291019
+          ],
+          "survives_fdr": true
+        }
+      ]
+    },
+    "GSE41169": {
+      "n": 89,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge"
+      ],
+      "eigenvalues": [
+        3.75089255458,
+        1.28378763303,
+        0.553211773827,
+        0.475576033116,
+        0.387682245625,
+        0.319150966736,
+        0.229698793095
+      ],
+      "parallel_95th": [
+        1.57831822003,
+        1.34669574519,
+        1.18456026306,
+        1.05714773671,
+        0.950729578483,
+        0.839598581769,
+        0.726979551747
+      ],
+      "n_components_retained": 1,
+      "pc1_variance_explained": 0.535841793511,
+      "pc1_loadings": {
+        "Horvathv1": 0.400853005608,
+        "Horvathv2": 0.443325753133,
+        "Hannum": 0.377915335903,
+        "Lin": 0.385849604508,
+        "PhenoAge": 0.406499926866,
+        "DunedinPACE": -0.0378235802459,
+        "YingCausAge": 0.429425677305
+      },
+      "n_tetrad_tests": 70,
+      "n_independent_constraints": 14,
+      "n_tetrad_violations_uncorrected": 28,
+      "n_tetrad_violations_fdr": 19,
+      "n_quadruples_violating": 22,
+      "n_quadruples": 35,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.258113235289,
+          "ci": [
+            0.140677398276,
+            0.355956474245
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.202829891932,
+          "ci": [
+            0.0789411478311,
+            0.319344053657
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE"
+          ],
+          "diff": 0.127586907184,
+          "ci": [
+            0.0196435979242,
+            0.23115353468
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE"
+          ],
+          "diff": 0.190748653879,
+          "ci": [
+            0.0467002827443,
+            0.33085531366
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.204878909362,
+          "ci": [
+            0.0623583914699,
+            0.325349644492
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.256929214799,
+          "ci": [
+            0.121471269742,
+            0.374387340994
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": -0.237923119552,
+          "ci": [
+            -0.361898006023,
+            -0.110116365427
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.128963482039,
+          "ci": [
+            -0.253223531587,
+            -0.0171051895691
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0935837898052,
+          "ci": [
+            -0.182286619025,
+            -0.0117911443711
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.217682611319,
+          "ci": [
+            0.0853557860126,
+            0.333525422045
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": -0.182647609243,
+          "ci": [
+            -0.311119251719,
+            -0.0429107057446
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.108268422625,
+          "ci": [
+            -0.218254592918,
+            -0.00832693878769
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.201705740416,
+          "ci": [
+            0.0706539878245,
+            0.325185398559
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.216594079188,
+          "ci": [
+            0.101429003437,
+            0.329032108425
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.174425480877,
+          "ci": [
+            -0.293610744508,
+            -0.0509432541361
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": -0.146616445667,
+          "ci": [
+            -0.284738237896,
+            -0.0086872248176
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.155656893656,
+          "ci": [
+            -0.294393241583,
+            -0.0290172647265
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.205586845581,
+          "ci": [
+            0.053173778719,
+            0.3324511758
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": -0.158261011602,
+          "ci": [
+            -0.254282432129,
+            -0.0484842542662
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.141532945299,
+          "ci": [
+            -0.270656193541,
+            -0.0136548808421
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.21170120242,
+          "ci": [
+            0.0744117370619,
+            0.336748950199
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.179845111748,
+          "ci": [
+            0.0522286253257,
+            0.300159335933
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.209131113406,
+          "ci": [
+            -0.321827806655,
+            -0.071418220977
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.200195015634,
+          "ci": [
+            0.0598465275841,
+            0.340323150654
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.109663969966,
+          "ci": [
+            -0.224743868672,
+            -0.00842141283923
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.144142404494,
+          "ci": [
+            -0.280250599594,
+            -0.0100705167746
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.180932307702,
+          "ci": [
+            -0.292344685298,
+            -0.0465073681727
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.164985073828,
+          "ci": [
+            -0.27469439179,
+            -0.051324586636
+          ],
+          "survives_fdr": true
+        }
+      ]
+    },
+    "loading_congruence_across_cohorts": 0.979617168379,
+    "external_contrast": {
+      "labels": [
+        "diseasestatus (1=control, 2=scz patient): 1",
+        "diseasestatus (1=control, 2=scz patient): 2"
+      ],
+      "n_per_group": [
+        33,
+        56
+      ],
+      "d_single": {
+        "Horvathv1": -0.391378815342,
+        "Horvathv2": -0.422511784962,
+        "Hannum": -0.266385529013,
+        "Lin": -0.178267911361,
+        "PhenoAge": -0.211622059703,
+        "DunedinPACE": 0.651921192679,
+        "YingCausAge": -0.405902012291
+      },
+      "median_abs_d_single": 0.391378815342,
+      "max_abs_d_single": 0.651921192679,
+      "d_ensemble": -0.258305849909,
+      "ensemble_p": 0.242390813566,
+      "gap_vs_median_single": -0.133072965433,
+      "gap_ci": [
+        -0.251050837857,
+        0.128770155769
+      ],
+      "ensemble_beats_median_single": false
+    }
+  },
+  "wide_seven_plus_grimage": {
+    "GSE40279": {
+      "n": 656,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge",
+        "GrimAgeV2"
+      ],
+      "eigenvalues": [
+        4.07522660067,
+        1.41993441041,
+        0.576026775888,
+        0.48040848635,
+        0.42878756309,
+        0.371999412838,
+        0.338335921593,
+        0.309280829161
+      ],
+      "parallel_95th": [
+        1.2206681889,
+        1.14034378546,
+        1.08729143769,
+        1.04506791549,
+        1.00407587219,
+        0.966283448248,
+        0.927376428829,
+        0.88635433999
+      ],
+      "n_components_retained": 2,
+      "pc1_variance_explained": 0.509403325084,
+      "pc1_loadings": {
+        "Horvathv1": 0.398847437667,
+        "Horvathv2": 0.382593043739,
+        "Hannum": 0.404143714007,
+        "Lin": 0.35325120882,
+        "PhenoAge": 0.39493222332,
+        "DunedinPACE": 0.18671007675,
+        "YingCausAge": 0.375255546463,
+        "GrimAgeV2": 0.27345180072
+      },
+      "n_tetrad_tests": 140,
+      "n_independent_constraints": 20,
+      "n_tetrad_violations_uncorrected": 85,
+      "n_tetrad_violations_fdr": 80,
+      "n_quadruples_violating": 56,
+      "n_quadruples": 70,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "Lin"
+          ],
+          "diff": 0.0549923402798,
+          "ci": [
+            0.010865797591,
+            0.102070275299
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.048510743587,
+          "ci": [
+            0.00786001362324,
+            0.0909260222011
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0933890331875,
+          "ci": [
+            0.0524258848333,
+            0.135964418914
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0803074537195,
+          "ci": [
+            0.0349513236035,
+            0.127550052011
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0660860232743,
+          "ci": [
+            -0.108048843623,
+            -0.0193348161181
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.151349880422,
+          "ci": [
+            0.0922222328669,
+            0.202423689093
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.159058021679,
+          "ci": [
+            0.102395192996,
+            0.215414454921
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.053929373108,
+          "ci": [
+            0.00505695112375,
+            0.10334206625
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.19641469534,
+          "ci": [
+            0.151906618861,
+            0.239974202497
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.194672943964,
+          "ci": [
+            0.138788490077,
+            0.245139399035
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.340184120046,
+          "ci": [
+            0.279023855599,
+            0.399428220007
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.33606979604,
+          "ci": [
+            0.276280887483,
+            0.39171311774
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0658343590473,
+          "ci": [
+            0.020242573159,
+            0.1113938639
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.056945417597,
+          "ci": [
+            0.0113575754822,
+            0.103523772499
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0656405389985,
+          "ci": [
+            -0.104630923131,
+            -0.0240304937616
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0491115696911,
+          "ci": [
+            -0.0881816293972,
+            -0.0112755535881
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0617629176652,
+          "ci": [
+            -0.112166014218,
+            -0.00786674664006
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.113476042129,
+          "ci": [
+            -0.159375705822,
+            -0.0678776684489
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.114497446181,
+          "ci": [
+            0.0656996490844,
+            0.161130826134
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.144639733482,
+          "ci": [
+            0.0911025874312,
+            0.202038458118
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0517761945699,
+          "ci": [
+            0.00556941322658,
+            0.0959092418022
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.112168131519,
+          "ci": [
+            0.0680596150218,
+            0.154965567486
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.169972397617,
+          "ci": [
+            0.116222952975,
+            0.223332577299
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.311539866169,
+          "ci": [
+            0.256576538799,
+            0.366688523403
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.311589583355,
+          "ci": [
+            0.255135698747,
+            0.364690180795
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0619046476847,
+          "ci": [
+            0.0184908357457,
+            0.104736653347
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.169561078583,
+          "ci": [
+            0.117796903636,
+            0.218850807994
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.150476594182,
+          "ci": [
+            0.0979232679213,
+            0.205674402289
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.093577121751,
+          "ci": [
+            0.0448148570733,
+            0.137628457025
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.208885170402,
+          "ci": [
+            0.163478694054,
+            0.251247130803
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.183021000212,
+          "ci": [
+            0.137136063518,
+            0.226299990865
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.330652451509,
+          "ci": [
+            0.277549990038,
+            0.379712184432
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.333302038863,
+          "ci": [
+            0.279359852812,
+            0.383760935686
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0859421058681,
+          "ci": [
+            0.0317141167167,
+            0.135088592979
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0811957115923,
+          "ci": [
+            0.0386778500628,
+            0.121067126401
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.129983897417,
+          "ci": [
+            -0.174916161787,
+            -0.0847737429502
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.246636997897,
+          "ci": [
+            0.191861372688,
+            0.301349113282
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.223508730978,
+          "ci": [
+            0.160883167487,
+            0.281855406664
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.126193013627,
+          "ci": [
+            -0.166648038083,
+            -0.0831887534198
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.301230250966,
+          "ci": [
+            -0.353964599125,
+            -0.24287526767
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0444883204267,
+          "ci": [
+            -0.0812827656005,
+            -0.00681207913929
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0729725180373,
+          "ci": [
+            -0.119474908654,
+            -0.0273633292278
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.122310921263,
+          "ci": [
+            0.079269568318,
+            0.16687313626
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.142304667177,
+          "ci": [
+            0.0874660629649,
+            0.198236780018
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0720470847542,
+          "ci": [
+            0.0188369476984,
+            0.124992311481
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.126768648921,
+          "ci": [
+            0.0773312845891,
+            0.175181207686
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.182498018398,
+          "ci": [
+            0.131648542429,
+            0.229216688317
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.310671472176,
+          "ci": [
+            0.250879579484,
+            0.367719493167
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.316794678717,
+          "ci": [
+            0.263708680637,
+            0.36888120955
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0734352468775,
+          "ci": [
+            0.0310795026275,
+            0.115948101517
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.134532178248,
+          "ci": [
+            0.0927681788281,
+            0.17508693142
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.109681915093,
+          "ci": [
+            0.0568391689214,
+            0.162727809473
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0512342020623,
+          "ci": [
+            0.00569661172595,
+            0.0972556641824
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.161153020752,
+          "ci": [
+            0.1082609489,
+            0.208422950427
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.138631678955,
+          "ci": [
+            0.0900120879054,
+            0.18670237492
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.266802294496,
+          "ci": [
+            0.208310901256,
+            0.32204793099
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.272222813789,
+          "ci": [
+            0.215213700969,
+            0.325453791144
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0538829109245,
+          "ci": [
+            0.00349671921358,
+            0.101161037854
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0559649777619,
+          "ci": [
+            0.0161754550501,
+            0.0945216701589
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.131001586773,
+          "ci": [
+            -0.184567271791,
+            -0.0782887610009
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.222597222039,
+          "ci": [
+            0.153444180067,
+            0.28746568679
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.209566352524,
+          "ci": [
+            0.148635486483,
+            0.268661926966
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.131646153806,
+          "ci": [
+            -0.179317763005,
+            -0.0837212821384
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.292378522998,
+          "ci": [
+            -0.351882567545,
+            -0.225187108404
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.155593408599,
+          "ci": [
+            0.110761184503,
+            0.199820945902
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.107919990679,
+          "ci": [
+            0.063258807799,
+            0.15328592706
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0635793893502,
+          "ci": [
+            0.00130726638504,
+            0.12338693313
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.187242382027,
+          "ci": [
+            0.137016215539,
+            0.230527149358
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.10711368822,
+          "ci": [
+            0.065217816124,
+            0.147686803777
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.299882729766,
+          "ci": [
+            0.245900260963,
+            0.349509874861
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.303760518105,
+          "ci": [
+            0.247600042973,
+            0.353054203639
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0852137031106,
+          "ci": [
+            0.0282000142621,
+            0.135805478212
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.107158967018,
+          "ci": [
+            -0.164522423865,
+            -0.0559470352316
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.230716056056,
+          "ci": [
+            0.176335659854,
+            0.283349431434
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.196452518008,
+          "ci": [
+            0.143168309745,
+            0.248157994177
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0905463634697,
+          "ci": [
+            -0.141991636765,
+            -0.0428332788566
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.250015299125,
+          "ci": [
+            -0.305879806572,
+            -0.193552623804
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.0859422084651,
+          "ci": [
+            -0.1330113161,
+            -0.0416458440787
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.244007086417,
+          "ci": [
+            0.185740303006,
+            0.299089227539
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.221927933237,
+          "ci": [
+            0.164409410866,
+            0.279304825516
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0683878328105,
+          "ci": [
+            -0.111709263904,
+            -0.0292652970671
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0561024212097,
+          "ci": [
+            0.0126857671937,
+            0.0959777041776
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.232793685288,
+          "ci": [
+            -0.287775623951,
+            -0.178697204132
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.207220459924,
+          "ci": [
+            -0.262701810771,
+            -0.146763796644
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0396661537354,
+          "ci": [
+            0.00552138800453,
+            0.0789517468511
+          ],
+          "survives_fdr": false
+        }
+      ]
+    },
+    "GSE41169": {
+      "n": 89,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge",
+        "GrimAgeV2"
+      ],
+      "eigenvalues": [
+        3.7508940391,
+        1.97487426135,
+        0.633487118536,
+        0.487918031882,
+        0.387704400648,
+        0.339321719225,
+        0.246333239036,
+        0.179467190229
+      ],
+      "parallel_95th": [
+        1.63651626607,
+        1.38878569901,
+        1.23746697942,
+        1.10823544589,
+        0.995526820715,
+        0.894917736816,
+        0.797376941996,
+        0.686634082816
+      ],
+      "n_components_retained": 2,
+      "pc1_variance_explained": 0.468861754887,
+      "pc1_loadings": {
+        "Horvathv1": 0.400897374732,
+        "Horvathv2": 0.443326233179,
+        "Hannum": 0.377866195193,
+        "Lin": 0.385897463471,
+        "PhenoAge": 0.406417631022,
+        "DunedinPACE": -0.0380548585757,
+        "YingCausAge": 0.429440762133,
+        "GrimAgeV2": -0.000775162461611
+      },
+      "n_tetrad_tests": 140,
+      "n_independent_constraints": 20,
+      "n_tetrad_violations_uncorrected": 66,
+      "n_tetrad_violations_fdr": 57,
+      "n_quadruples_violating": 46,
+      "n_quadruples": 70,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.258113235289,
+          "ci": [
+            0.141590924124,
+            0.359958772676
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.202829891932,
+          "ci": [
+            0.0779616090434,
+            0.319878450355
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE"
+          ],
+          "diff": 0.127586907184,
+          "ci": [
+            0.0122519650468,
+            0.221259364304
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE"
+          ],
+          "diff": 0.190748653879,
+          "ci": [
+            0.0384900314727,
+            0.33064075518
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.118014785209,
+          "ci": [
+            -0.22091460752,
+            -0.000931722701094
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.204878909362,
+          "ci": [
+            0.0679812588831,
+            0.327006361172
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.256929214799,
+          "ci": [
+            0.130331517041,
+            0.364145793999
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.152482236751,
+          "ci": [
+            0.0139927015753,
+            0.276247273771
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.235022026609,
+          "ci": [
+            0.0949081123905,
+            0.349450982682
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.515398367598,
+          "ci": [
+            0.345209248962,
+            0.625542098169
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.494394737893,
+          "ci": [
+            0.32858194039,
+            0.606191655183
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": -0.237923119552,
+          "ci": [
+            -0.353140063533,
+            -0.110170262309
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.128963482039,
+          "ci": [
+            -0.24243452361,
+            -0.00952565641447
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0935837898052,
+          "ci": [
+            -0.182864959813,
+            -0.0113570284443
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.12521029744,
+          "ci": [
+            -0.23207883504,
+            -0.00623931928331
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.217682611319,
+          "ci": [
+            0.0887799050209,
+            0.324015219567
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": -0.182647609243,
+          "ci": [
+            -0.313199856627,
+            -0.041160427768
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.176803533245,
+          "ci": [
+            0.0437078709278,
+            0.290944574032
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.302463271942,
+          "ci": [
+            0.0901972791445,
+            0.474807901839
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.294027633668,
+          "ci": [
+            0.10542358474,
+            0.449476477851
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.201705740416,
+          "ci": [
+            0.0768650114524,
+            0.320207878712
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.216594079188,
+          "ci": [
+            0.106514778929,
+            0.321120057681
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.216883082546,
+          "ci": [
+            0.0835639004015,
+            0.334442542955
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.200200982088,
+          "ci": [
+            0.0781180166119,
+            0.30463449852
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.41355499524,
+          "ci": [
+            0.228463833151,
+            0.545439215896
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.424488586973,
+          "ci": [
+            0.252137623701,
+            0.550913020241
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.174425480877,
+          "ci": [
+            -0.292735848916,
+            -0.0533998102347
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.412841458157,
+          "ci": [
+            0.233238219408,
+            0.557069424431
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.390625567162,
+          "ci": [
+            0.222368450124,
+            0.517975648331
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.167331783575,
+          "ci": [
+            -0.286650797432,
+            -0.0361458910173
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.429958308726,
+          "ci": [
+            -0.569777065381,
+            -0.227575855572
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": -0.146616445667,
+          "ci": [
+            -0.282344795009,
+            -0.0120830773375
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.155656893656,
+          "ci": [
+            -0.284832066732,
+            -0.0198989709153
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.151225665493,
+          "ci": [
+            -0.264000301153,
+            -0.0203809758551
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0949334119054,
+          "ci": [
+            -0.18831810213,
+            -0.000810554156795
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.205586845581,
+          "ci": [
+            0.0532146470129,
+            0.327074808814
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": -0.158261011602,
+          "ci": [
+            -0.264846206274,
+            -0.054372854406
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.432073009945,
+          "ci": [
+            0.188442575841,
+            0.593678809261
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.413759726971,
+          "ci": [
+            0.18160324847,
+            0.561997043709
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.21170120242,
+          "ci": [
+            0.0809006400886,
+            0.330479024578
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.179845111748,
+          "ci": [
+            0.0553082811226,
+            0.304084895297
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.226110319696,
+          "ci": [
+            0.0870971693798,
+            0.341696565285
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.128195050723,
+          "ci": [
+            0.00152135819088,
+            0.252231988387
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.413898989863,
+          "ci": [
+            0.24903242195,
+            0.529487790801
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.437346792974,
+          "ci": [
+            0.277452633166,
+            0.549223664378
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.209131113406,
+          "ci": [
+            -0.317724862927,
+            -0.0752481358323
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.458349918472,
+          "ci": [
+            0.229481500724,
+            0.612814724093
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.421355771796,
+          "ci": [
+            0.21357065973,
+            0.560025593118
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.20131639566,
+          "ci": [
+            -0.317896951104,
+            -0.0607113314481
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.525243957306,
+          "ci": [
+            -0.635750955289,
+            -0.340308978912
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.200195015634,
+          "ci": [
+            0.0624535623941,
+            0.326882903552
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.209639372834,
+          "ci": [
+            0.0688842774074,
+            0.332630436142
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.337362871916,
+          "ci": [
+            0.166894862864,
+            0.47398573378
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.337247045557,
+          "ci": [
+            0.147062675412,
+            0.494188692401
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.144142404494,
+          "ci": [
+            -0.272866520891,
+            -0.00116131117261
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.180932307702,
+          "ci": [
+            -0.286030471914,
+            -0.0452461508579
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.500101755428,
+          "ci": [
+            0.32206039445,
+            0.620847076799
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.504614149714,
+          "ci": [
+            0.335930003992,
+            0.613181112698
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.160605883919,
+          "ci": [
+            -0.277979321057,
+            -0.0142461421576
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.39110710851,
+          "ci": [
+            -0.533638070878,
+            -0.205786931129
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.164985073828,
+          "ci": [
+            -0.279766038459,
+            -0.0482625262056
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.383774573829,
+          "ci": [
+            0.213789469895,
+            0.517842113713
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.378231010962,
+          "ci": [
+            0.227944526827,
+            0.489356731154
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.158194528182,
+          "ci": [
+            -0.269154258342,
+            -0.0357453937657
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.407834987574,
+          "ci": [
+            -0.518394982273,
+            -0.243452528468
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.465041498207,
+          "ci": [
+            -0.569218219312,
+            -0.319866850312
+          ],
+          "survives_fdr": true
+        }
+      ]
+    },
+    "loading_congruence_across_cohorts": 0.932881667923,
+    "external_contrast": {
+      "labels": [
+        "diseasestatus (1=control, 2=scz patient): 1",
+        "diseasestatus (1=control, 2=scz patient): 2"
+      ],
+      "n_per_group": [
+        33,
+        56
+      ],
+      "d_single": {
+        "Horvathv1": -0.391378815342,
+        "Horvathv2": -0.422511784962,
+        "Hannum": -0.266385529013,
+        "Lin": -0.178267911361,
+        "PhenoAge": -0.211622059703,
+        "DunedinPACE": 0.651921192679,
+        "YingCausAge": -0.405902012291,
+        "GrimAgeV2": 0.777121764948
+      },
+      "median_abs_d_single": 0.398640413817,
+      "max_abs_d_single": 0.777121764948,
+      "d_ensemble": -0.0991072702716,
+      "ensemble_p": 0.652675320092,
+      "gap_vs_median_single": -0.299533143545,
+      "gap_ci": [
+        -0.44500082363,
+        0.14479908784
       ],
       "ensemble_beats_median_single": false
     }
@@ -909,10 +3995,10 @@
         0.378244607797
       ],
       "parallel_95th": [
-        1.13648939754,
-        1.0585446172,
-        0.999741844407,
-        0.956136152537
+        1.13912396825,
+        1.05670957798,
+        1.00074531346,
+        0.954977431714
       ],
       "n_components_retained": 1,
       "pc1_variance_explained": 0.669107914056,
@@ -922,9 +4008,28 @@
         "PhenoAge": 0.486862806257,
         "YingCausAge": 0.500067261934
       },
-      "n_tetrads": 3,
-      "n_tetrad_violations": 0,
-      "violations": []
+      "n_tetrad_tests": 2,
+      "n_independent_constraints": 2,
+      "n_tetrad_violations_uncorrected": 1,
+      "n_tetrad_violations_fdr": 0,
+      "n_quadruples_violating": 1,
+      "n_quadruples": 1,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0448142301711,
+          "ci": [
+            0.000324251566684,
+            0.0865310969654
+          ],
+          "survives_fdr": false
+        }
+      ]
     },
     "GSE41169": {
       "n": 89,
@@ -941,10 +4046,10 @@
         0.329796052921
       ],
       "parallel_95th": [
-        1.38222727132,
-        1.15224357923,
-        0.999795090055,
-        0.873217500877
+        1.38422498751,
+        1.15422437296,
+        0.998689408881,
+        0.881028892918
       ],
       "n_components_retained": 1,
       "pc1_variance_explained": 0.692323742493,
@@ -954,8 +4059,12 @@
         "PhenoAge": 0.519432600906,
         "YingCausAge": 0.513295563774
       },
-      "n_tetrads": 3,
-      "n_tetrad_violations": 0,
+      "n_tetrad_tests": 2,
+      "n_independent_constraints": 2,
+      "n_tetrad_violations_uncorrected": 0,
+      "n_tetrad_violations_fdr": 0,
+      "n_quadruples_violating": 0,
+      "n_quadruples": 1,
       "violations": []
     },
     "loading_congruence_across_cohorts": 0.997503380475,
@@ -980,8 +4089,8 @@
       "ensemble_p": 0.171873796164,
       "gap_vs_median_single": 0.0472100569369,
       "gap_ci": [
-        -0.129292377456,
-        0.183260449174
+        -0.131493838447,
+        0.18518205704
       ],
       "ensemble_beats_median_single": false
     }
@@ -1006,12 +4115,12 @@
         0.11323769059
       ],
       "parallel_95th": [
-        1.18295866656,
-        1.10829973911,
-        1.0500010027,
-        1.00227909885,
-        0.963961579178,
-        0.916802754431
+        1.1795531067,
+        1.10582543393,
+        1.04699407771,
+        1.00544538636,
+        0.966893516924,
+        0.915585730978
       ],
       "n_components_retained": 2,
       "pc1_variance_explained": 0.508259331833,
@@ -1023,22 +4132,13 @@
         "YingDamAge": 0.385454538093,
         "YingAdaptAge": 0.0288443728034
       },
-      "n_tetrads": 45,
-      "n_tetrad_violations": 22,
+      "n_tetrad_tests": 30,
+      "n_independent_constraints": 9,
+      "n_tetrad_violations_uncorrected": 19,
+      "n_tetrad_violations_fdr": 19,
+      "n_quadruples_violating": 10,
+      "n_quadruples": 15,
       "violations": [
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "PhenoAge",
-            "YingCausAge"
-          ],
-          "diff": 0.0448142301711,
-          "ci": [
-            0.00246052772332,
-            0.0863202734185
-          ]
-        },
         {
           "quad": [
             "Horvathv1",
@@ -1048,9 +4148,10 @@
           ],
           "diff": 0.0756532625171,
           "ci": [
-            0.0294132684043,
-            0.122847883653
-          ]
+            0.0246857855059,
+            0.123944277663
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1061,9 +4162,10 @@
           ],
           "diff": 0.0637226603501,
           "ci": [
-            0.0152195826349,
-            0.111026793113
-          ]
+            0.0173459060705,
+            0.106742044957
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1074,9 +4176,10 @@
           ],
           "diff": 0.134759866288,
           "ci": [
-            0.0833918381961,
-            0.187144836076
-          ]
+            0.0825407383812,
+            0.185825610944
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1087,9 +4190,10 @@
           ],
           "diff": 0.139020029199,
           "ci": [
-            0.095721374475,
-            0.182547793042
-          ]
+            0.0971645593769,
+            0.182629348502
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1100,9 +4204,10 @@
           ],
           "diff": -0.402640056536,
           "ci": [
-            -0.461356398748,
-            -0.330424684753
-          ]
+            -0.465189611541,
+            -0.332754735444
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1113,9 +4218,10 @@
           ],
           "diff": -0.407006948596,
           "ci": [
-            -0.45669240795,
-            -0.351469843222
-          ]
+            -0.454897978657,
+            -0.354631260464
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1126,22 +4232,10 @@
           ],
           "diff": 0.0950507267071,
           "ci": [
-            0.0533409425107,
-            0.136654997231
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "PhenoAge",
-            "YingCausAge",
-            "YingDamAge"
+            0.0551674110407,
+            0.135125966669
           ],
-          "diff": 0.0491183394839,
-          "ci": [
-            0.00874243796877,
-            0.0882139499399
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1152,9 +4246,10 @@
           ],
           "diff": -0.342067195872,
           "ci": [
-            -0.387724163958,
-            -0.278762358852
-          ]
+            -0.390496800548,
+            -0.283268700737
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1165,9 +4260,10 @@
           ],
           "diff": -0.383817829097,
           "ci": [
-            -0.432697805206,
-            -0.320361164666
-          ]
+            -0.43242844181,
+            -0.324440811805
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1178,9 +4274,10 @@
           ],
           "diff": -0.388883648246,
           "ci": [
-            -0.431853949647,
-            -0.328553094424
-          ]
+            -0.431393759294,
+            -0.331448364015
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1191,22 +4288,10 @@
           ],
           "diff": -0.436576526427,
           "ci": [
-            -0.488287138843,
-            -0.366262230189
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "YingCausAge",
-            "YingDamAge",
-            "YingAdaptAge"
+            -0.488475470291,
+            -0.369015078215
           ],
-          "diff": -0.0476928781812,
-          "ci": [
-            -0.0939250229576,
-            -0.000533469780284
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1217,9 +4302,10 @@
           ],
           "diff": 0.0653568404366,
           "ci": [
-            0.0205343239503,
-            0.111743877451
-          ]
+            0.0187813052588,
+            0.110917314714
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1230,9 +4316,10 @@
           ],
           "diff": 0.106130958328,
           "ci": [
-            0.0561391111636,
-            0.15359235193
-          ]
+            0.0535926514623,
+            0.152972413998
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1243,9 +4330,10 @@
           ],
           "diff": -0.335737054873,
           "ci": [
-            -0.385636205756,
-            -0.281558981753
-          ]
+            -0.386811395168,
+            -0.28243924882
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1256,9 +4344,10 @@
           ],
           "diff": -0.369536373236,
           "ci": [
-            -0.433853987669,
-            -0.300252065884
-          ]
+            -0.434125052675,
+            -0.301306804909
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1269,9 +4358,10 @@
           ],
           "diff": -0.355367555666,
           "ci": [
-            -0.399422273371,
-            -0.305542103188
-          ]
+            -0.402426964081,
+            -0.30787752965
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1282,9 +4372,10 @@
           ],
           "diff": -0.393230215614,
           "ci": [
-            -0.462555980765,
-            -0.319276067664
-          ]
+            -0.460667439521,
+            -0.320466944826
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1295,9 +4386,10 @@
           ],
           "diff": -0.375261827898,
           "ci": [
-            -0.432940690235,
-            -0.299623865374
-          ]
+            -0.433395085148,
+            -0.301479796449
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1308,9 +4400,10 @@
           ],
           "diff": -0.368117903925,
           "ci": [
-            -0.424304484042,
-            -0.283277566982
-          ]
+            -0.42618419401,
+            -0.294057047478
+          ],
+          "survives_fdr": true
         }
       ]
     },
@@ -1333,12 +4426,12 @@
         0.117310880733
       ],
       "parallel_95th": [
-        1.52170619103,
-        1.28245434837,
-        1.12459146922,
-        1.00406406608,
-        0.893538877299,
-        0.770285194957
+        1.52484095545,
+        1.29002259249,
+        1.12823456283,
+        1.00080306701,
+        0.892352983349,
+        0.771161325496
       ],
       "n_components_retained": 2,
       "pc1_variance_explained": 0.536463818505,
@@ -1350,22 +4443,13 @@
         "YingDamAge": 0.42391851487,
         "YingAdaptAge": -0.10411743631
       },
-      "n_tetrads": 45,
-      "n_tetrad_violations": 22,
+      "n_tetrad_tests": 30,
+      "n_independent_constraints": 9,
+      "n_tetrad_violations_uncorrected": 15,
+      "n_tetrad_violations_fdr": 15,
+      "n_quadruples_violating": 9,
+      "n_quadruples": 15,
       "violations": [
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "PhenoAge",
-            "YingDamAge"
-          ],
-          "diff": -0.169611208731,
-          "ci": [
-            -0.27014561173,
-            -0.0496214826229
-          ]
-        },
         {
           "quad": [
             "Horvathv1",
@@ -1375,22 +4459,10 @@
           ],
           "diff": -0.103035365889,
           "ci": [
-            -0.175617313489,
-            -0.0192759172469
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "PhenoAge",
-            "YingAdaptAge"
+            -0.177486815202,
+            -0.017818324112
           ],
-          "diff": 0.18026090291,
-          "ci": [
-            0.0210175187347,
-            0.294736020304
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1401,35 +4473,10 @@
           ],
           "diff": 0.112709074413,
           "ci": [
-            0.0289631502316,
-            0.185324910238
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "YingCausAge",
-            "YingDamAge"
+            0.0339920425631,
+            0.180331532472
           ],
-          "diff": -0.161986332157,
-          "ci": [
-            -0.246973780996,
-            -0.0608657444735
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "YingCausAge",
-            "YingAdaptAge"
-          ],
-          "diff": 0.17593628213,
-          "ci": [
-            0.0227373977589,
-            0.288005862127
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1440,9 +4487,10 @@
           ],
           "diff": -0.409863019088,
           "ci": [
-            -0.528132385206,
-            -0.222185689216
-          ]
+            -0.525079242321,
+            -0.222935143448
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1453,22 +4501,10 @@
           ],
           "diff": -0.272949215604,
           "ci": [
-            -0.369145741478,
-            -0.117696746659
-          ]
-        },
-        {
-          "quad": [
-            "Horvathv1",
-            "Hannum",
-            "YingDamAge",
-            "YingAdaptAge"
+            -0.376465631363,
+            -0.122658358718
           ],
-          "diff": 0.136913803484,
-          "ci": [
-            0.0319432381474,
-            0.221757385926
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1479,9 +4515,10 @@
           ],
           "diff": -0.328550269981,
           "ci": [
-            -0.443425733448,
-            -0.143970930813
-          ]
+            -0.447907876709,
+            -0.136259788033
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1492,9 +4529,10 @@
           ],
           "diff": -0.273361148472,
           "ci": [
-            -0.388217670317,
-            -0.105026747883
-          ]
+            -0.393453966263,
+            -0.102818923588
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1505,9 +4543,10 @@
           ],
           "diff": -0.352625684541,
           "ci": [
-            -0.478873234704,
-            -0.157953689335
-          ]
+            -0.474482216828,
+            -0.163340198085
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1518,9 +4557,10 @@
           ],
           "diff": -0.256921744143,
           "ci": [
-            -0.399334178455,
-            -0.0436210530503
-          ]
+            -0.397595752273,
+            -0.0489939807783
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1531,22 +4571,10 @@
           ],
           "diff": 0.165162104486,
           "ci": [
-            0.0485465931041,
-            0.268832217404
-          ]
-        },
-        {
-          "quad": [
-            "Hannum",
-            "PhenoAge",
-            "YingCausAge",
-            "YingAdaptAge"
+            0.0566150905504,
+            0.268210036908
           ],
-          "diff": -0.12726529545,
-          "ci": [
-            -0.212619164298,
-            -0.0268146403055
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1557,9 +4585,10 @@
           ],
           "diff": -0.416787118866,
           "ci": [
-            -0.502557609532,
-            -0.263786394409
-          ]
+            -0.498877992585,
+            -0.252613075484
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1570,22 +4599,10 @@
           ],
           "diff": -0.510997321126,
           "ci": [
-            -0.600152287858,
-            -0.337660056321
-          ]
-        },
-        {
-          "quad": [
-            "Hannum",
-            "PhenoAge",
-            "YingDamAge",
-            "YingAdaptAge"
+            -0.600288382101,
+            -0.332803591702
           ],
-          "diff": -0.0942102022597,
-          "ci": [
-            -0.167308727892,
-            -0.0188787880625
-          ]
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1596,9 +4613,10 @@
           ],
           "diff": -0.423138331049,
           "ci": [
-            -0.518772870671,
-            -0.263418644227
-          ]
+            -0.513855903411,
+            -0.262832178207
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1609,9 +4627,10 @@
           ],
           "diff": -0.512758431664,
           "ci": [
-            -0.603141814149,
-            -0.344503286836
-          ]
+            -0.597777919763,
+            -0.335650786891
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1622,9 +4641,10 @@
           ],
           "diff": -0.435007972459,
           "ci": [
-            -0.538911296861,
-            -0.277027376326
-          ]
+            -0.529821218631,
+            -0.266746230881
+          ],
+          "survives_fdr": true
         },
         {
           "quad": [
@@ -1635,9 +4655,10 @@
           ],
           "diff": -0.40527953854,
           "ci": [
-            -0.508645168864,
-            -0.231652682689
-          ]
+            -0.507272052722,
+            -0.222815519405
+          ],
+          "survives_fdr": true
         }
       ]
     },
@@ -1665,8 +4686,2783 @@
       "ensemble_p": 0.154483950234,
       "gap_vs_median_single": 0.113978470625,
       "gap_ci": [
-        -0.14564776796,
-        0.277391189732
+        -0.144065852114,
+        0.266609986841
+      ],
+      "ensemble_beats_median_single": false
+    }
+  },
+  "wide_seven_cell_adjusted": {
+    "GSE40279": {
+      "n": 656,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge"
+      ],
+      "eigenvalues": [
+        3.81798163486,
+        1.03604454536,
+        0.573002911233,
+        0.487487152964,
+        0.389029450885,
+        0.363707979679,
+        0.332746325021
+      ],
+      "parallel_95th": [
+        1.20251521632,
+        1.12784957106,
+        1.07001882003,
+        1.02567528701,
+        0.983852892482,
+        0.944262309661,
+        0.898718001106
+      ],
+      "n_components_retained": 1,
+      "pc1_variance_explained": 0.545425947837,
+      "pc1_loadings": {
+        "Horvathv1": 0.424813426762,
+        "Horvathv2": 0.41305847476,
+        "Hannum": 0.41769193634,
+        "Lin": 0.378158706175,
+        "PhenoAge": 0.394109589548,
+        "DunedinPACE": 0.140695029128,
+        "YingCausAge": 0.395383647029
+      },
+      "n_tetrad_tests": 70,
+      "n_independent_constraints": 14,
+      "n_tetrad_violations_uncorrected": 27,
+      "n_tetrad_violations_fdr": 22,
+      "n_quadruples_violating": 20,
+      "n_quadruples": 35,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "Lin"
+          ],
+          "diff": 0.0510527721198,
+          "ci": [
+            0.00553264987282,
+            0.0959276092325
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0648494612077,
+          "ci": [
+            -0.106445213518,
+            -0.0198099492222
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.145007142695,
+          "ci": [
+            0.092348041328,
+            0.195734591519
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.15926438827,
+          "ci": [
+            0.0992878535974,
+            0.212790671142
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0651464421934,
+          "ci": [
+            -0.104569312502,
+            -0.0235698352374
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0504326249659,
+          "ci": [
+            -0.0881159938138,
+            -0.0149511472205
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0632690432926,
+          "ci": [
+            -0.114616641054,
+            -0.0129944778092
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.114265667252,
+          "ci": [
+            0.0678007731422,
+            0.160914464681
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.149703896331,
+          "ci": [
+            0.0999016922917,
+            0.19825424818
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.169238872952,
+          "ci": [
+            0.122094314788,
+            0.217103569239
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.14986749754,
+          "ci": [
+            0.098107775111,
+            0.200054789366
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0884299778213,
+          "ci": [
+            0.0423207013174,
+            0.132135453885
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.135977292145,
+          "ci": [
+            -0.183035006172,
+            -0.0900194406358
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": 0.0429353045017,
+          "ci": [
+            0.00263480913336,
+            0.0826448727302
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0460348492299,
+          "ci": [
+            -0.0841031524753,
+            -0.00671788138576
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.127635088607,
+          "ci": [
+            0.0819595816489,
+            0.171799279125
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.147087630228,
+          "ci": [
+            0.0999803396014,
+            0.194578858263
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.07312383895,
+          "ci": [
+            0.0239778840583,
+            0.121070807403
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.137520339664,
+          "ci": [
+            0.0954868967478,
+            0.180428989668
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.10630260291,
+          "ci": [
+            0.0585655639552,
+            0.155861604202
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0479845697092,
+          "ci": [
+            0.00717776325914,
+            0.0882046134263
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.135085979411,
+          "ci": [
+            -0.187703481931,
+            -0.0805219156563
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.158909450773,
+          "ci": [
+            0.115726494601,
+            0.201140424771
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.107743970308,
+          "ci": [
+            0.06403365088,
+            0.151388689625
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0742554590422,
+          "ci": [
+            0.0204554530444,
+            0.131660174972
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.118506906587,
+          "ci": [
+            -0.171677238172,
+            -0.0683493161032
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.0908414662728,
+          "ci": [
+            -0.13802326499,
+            -0.0460899936365
+          ],
+          "survives_fdr": true
+        }
+      ]
+    },
+    "GSE41169": {
+      "n": 89,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge"
+      ],
+      "eigenvalues": [
+        3.95758726392,
+        1.14570585546,
+        0.511835801882,
+        0.447770162812,
+        0.351716971116,
+        0.331173164516,
+        0.254210780295
+      ],
+      "parallel_95th": [
+        1.58070034347,
+        1.33832798962,
+        1.18447242145,
+        1.05709446676,
+        0.950825754701,
+        0.8405400587,
+        0.732122465854
+      ],
+      "n_components_retained": 1,
+      "pc1_variance_explained": 0.565369609132,
+      "pc1_loadings": {
+        "Horvathv1": 0.392587587838,
+        "Horvathv2": 0.437705273803,
+        "Hannum": 0.411289524302,
+        "Lin": 0.373478034482,
+        "PhenoAge": 0.406626222642,
+        "DunedinPACE": -0.0496536200167,
+        "YingCausAge": 0.421703446986
+      },
+      "n_tetrad_tests": 70,
+      "n_independent_constraints": 14,
+      "n_tetrad_violations_uncorrected": 14,
+      "n_tetrad_violations_fdr": 7,
+      "n_quadruples_violating": 12,
+      "n_quadruples": 35,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.130295681871,
+          "ci": [
+            0.0458929270383,
+            0.224489466188
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE"
+          ],
+          "diff": 0.135704578041,
+          "ci": [
+            0.00102158448008,
+            0.259231494652
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.202144703581,
+          "ci": [
+            0.0710327972589,
+            0.310812040231
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0951618328752,
+          "ci": [
+            0.00793308453022,
+            0.193620998683
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": -0.149563131713,
+          "ci": [
+            -0.25484133864,
+            -0.0307017759421
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.111438641558,
+          "ci": [
+            -0.224973484866,
+            -0.000580877836062
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.189537752317,
+          "ci": [
+            0.0760911294531,
+            0.287262450628
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.181286257977,
+          "ci": [
+            0.0586022969789,
+            0.292288704842
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.161078812734,
+          "ci": [
+            0.0520333031463,
+            0.259340303731
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.122139296224,
+          "ci": [
+            0.0154451495652,
+            0.219290574752
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.14371280742,
+          "ci": [
+            -0.26569763204,
+            -0.0197472105884
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.199854889995,
+          "ci": [
+            0.0715892684695,
+            0.311602476233
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.116896711484,
+          "ci": [
+            0.00159340067749,
+            0.232833152195
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.199568162924,
+          "ci": [
+            0.0777103701215,
+            0.318203891791
+          ],
+          "survives_fdr": true
+        }
+      ]
+    },
+    "loading_congruence_across_cohorts": 0.980604562415,
+    "external_contrast": {
+      "labels": [
+        "diseasestatus (1=control, 2=scz patient): 1",
+        "diseasestatus (1=control, 2=scz patient): 2"
+      ],
+      "n_per_group": [
+        33,
+        56
+      ],
+      "d_single": {
+        "Horvathv1": -0.337570414394,
+        "Horvathv2": -0.361698500748,
+        "Hannum": -0.155725462703,
+        "Lin": -0.149030771659,
+        "PhenoAge": -0.140504678192,
+        "DunedinPACE": 0.629385067015,
+        "YingCausAge": -0.315115736124
+      },
+      "median_abs_d_single": 0.315115736124,
+      "max_abs_d_single": 0.629385067015,
+      "d_ensemble": -0.173110362643,
+      "ensemble_p": 0.432360352193,
+      "gap_vs_median_single": -0.142005373481,
+      "gap_ci": [
+        -0.251352920734,
+        0.138498311126
+      ],
+      "ensemble_beats_median_single": false
+    }
+  },
+  "wide_seven_plus_grimage_cell_adjusted": {
+    "GSE40279": {
+      "n": 656,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge",
+        "GrimAgeV2"
+      ],
+      "eigenvalues": [
+        4.00802926821,
+        1.47431980007,
+        0.579593608344,
+        0.487491337424,
+        0.405253958116,
+        0.388994410501,
+        0.33559077959,
+        0.320726837746
+      ],
+      "parallel_95th": [
+        1.22336628082,
+        1.1437269635,
+        1.09066208021,
+        1.04454482812,
+        1.00400448936,
+        0.968151873295,
+        0.928641163816,
+        0.885312586841
+      ],
+      "n_components_retained": 2,
+      "pc1_variance_explained": 0.501003658526,
+      "pc1_loadings": {
+        "Horvathv1": 0.402948027117,
+        "Horvathv2": 0.393321886684,
+        "Hannum": 0.403319891952,
+        "Lin": 0.35398084323,
+        "PhenoAge": 0.393442270863,
+        "DunedinPACE": 0.178252534738,
+        "YingCausAge": 0.383500191194,
+        "GrimAgeV2": 0.247625170351
+      },
+      "n_tetrad_tests": 140,
+      "n_independent_constraints": 20,
+      "n_tetrad_violations_uncorrected": 84,
+      "n_tetrad_violations_fdr": 83,
+      "n_quadruples_violating": 55,
+      "n_quadruples": 70,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "Lin"
+          ],
+          "diff": 0.0510527721198,
+          "ci": [
+            0.00501778283199,
+            0.0959828602085
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0536657286386,
+          "ci": [
+            0.0145856301588,
+            0.0949833123589
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0549082217327,
+          "ci": [
+            0.0108277125427,
+            0.0992020001964
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0648494612077,
+          "ci": [
+            -0.104387823271,
+            -0.0183391449092
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.145007142695,
+          "ci": [
+            0.0914716672084,
+            0.192541764588
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.15926438827,
+          "ci": [
+            0.0969026224676,
+            0.212407657131
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.150572485626,
+          "ci": [
+            0.101855892814,
+            0.196328010317
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.162337331695,
+          "ci": [
+            0.107877020016,
+            0.211521878855
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.355692298029,
+          "ci": [
+            0.296211188042,
+            0.411431103538
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.352528929389,
+          "ci": [
+            0.29606843355,
+            0.405166870053
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0630676346139,
+          "ci": [
+            0.0148748375247,
+            0.108483323818
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0720225782536,
+          "ci": [
+            0.0289507360933,
+            0.115155592154
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0651464421934,
+          "ci": [
+            -0.1055313477,
+            -0.0246656003517
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0504326249659,
+          "ci": [
+            -0.0888435606422,
+            -0.0142685768766
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "YingCausAge"
+          ],
+          "diff": -0.0632690432926,
+          "ci": [
+            -0.115660912476,
+            -0.00982199829703
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0995271486566,
+          "ci": [
+            -0.142478125284,
+            -0.0565243621779
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.114265667252,
+          "ci": [
+            0.0685314349283,
+            0.15915747722
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.149703896331,
+          "ci": [
+            0.0992146928569,
+            0.201123813012
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0448142301711,
+          "ci": [
+            7.83224182724e-05,
+            0.0844417249793
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0997289297875,
+          "ci": [
+            0.0550730397959,
+            0.144203545797
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.148860679165,
+          "ci": [
+            0.0985579390386,
+            0.197900542789
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.334403630433,
+          "ci": [
+            0.278938487349,
+            0.38835086347
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.330850192134,
+          "ci": [
+            0.27197915214,
+            0.384478070407
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0742296882663,
+          "ci": [
+            0.0322443742582,
+            0.115493882694
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.169238872952,
+          "ci": [
+            0.119406421122,
+            0.214969280078
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.14986749754,
+          "ci": [
+            0.0971120497283,
+            0.201414434058
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0884299778213,
+          "ci": [
+            0.0426820009584,
+            0.129294342386
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.185529344896,
+          "ci": [
+            0.139395911383,
+            0.233865252408
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.152267259389,
+          "ci": [
+            0.106532323123,
+            0.197245126185
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.345407644833,
+          "ci": [
+            0.294306712615,
+            0.393106301932
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.345962080131,
+          "ci": [
+            0.294569592275,
+            0.394522872597
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.107030490982,
+          "ci": [
+            0.0557410856681,
+            0.153777073371
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0903406480026,
+          "ci": [
+            0.0502369430626,
+            0.12760188632
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.135977292145,
+          "ci": [
+            -0.182516477473,
+            -0.0884862186259
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.277256528475,
+          "ci": [
+            0.217743018011,
+            0.33318433086
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.252678813277,
+          "ci": [
+            0.180427972182,
+            0.315546041477
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0875434471864,
+          "ci": [
+            -0.129043091095,
+            -0.0456726168893
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0498800745623,
+          "ci": [
+            0.00898831692915,
+            0.0888456174352
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.322930468587,
+          "ci": [
+            -0.373852446089,
+            -0.260579523613
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": 0.0429353045017,
+          "ci": [
+            0.00501361817909,
+            0.0812282217439
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.0460348492299,
+          "ci": [
+            -0.084050102377,
+            -0.00820916022019
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0670230480575,
+          "ci": [
+            -0.109497054402,
+            -0.023186979898
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.127635088607,
+          "ci": [
+            0.083424013174,
+            0.172159847508
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.147087630228,
+          "ci": [
+            0.0980440723104,
+            0.194763978764
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.07312383895,
+          "ci": [
+            0.023805891964,
+            0.119653039456
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.118637779459,
+          "ci": [
+            0.0739392012543,
+            0.164619886575
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.153513916026,
+          "ci": [
+            0.108960624898,
+            0.19904976488
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.34249624059,
+          "ci": [
+            0.28743671095,
+            0.392938476352
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.343240230239,
+          "ci": [
+            0.286632487728,
+            0.392749970029
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0759927440281,
+          "ci": [
+            0.0324328035137,
+            0.11705683386
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.137520339664,
+          "ci": [
+            0.0958574369377,
+            0.177414548403
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.10630260291,
+          "ci": [
+            0.0577082584479,
+            0.153654659571
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0479845697092,
+          "ci": [
+            0.007609370303,
+            0.0857007615191
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.147401589381,
+          "ci": [
+            0.100258595472,
+            0.190314298208
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.105288788756,
+          "ci": [
+            0.0600607824869,
+            0.150364007051
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.283789523801,
+          "ci": [
+            0.229791755897,
+            0.336364318015
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.286320404033,
+          "ci": [
+            0.232994220753,
+            0.338841110239
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0785354699682,
+          "ci": [
+            0.0310157149976,
+            0.123713406792
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0555236507706,
+          "ci": [
+            0.0155052930676,
+            0.0939886804604
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.135085979411,
+          "ci": [
+            -0.18653477856,
+            -0.079786064428
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.250903708054,
+          "ci": [
+            0.186995693156,
+            0.305048577521
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.231519883052,
+          "ci": [
+            0.166924418436,
+            0.290620793834
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0908050133371,
+          "ci": [
+            -0.137192262019,
+            -0.0422301970539
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.30850652502,
+          "ci": [
+            -0.362319776967,
+            -0.245207166406
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.158909450773,
+          "ci": [
+            0.115210882713,
+            0.198113411685
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.107743970308,
+          "ci": [
+            0.0629790865572,
+            0.149489056439
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0742554590422,
+          "ci": [
+            0.0191968668236,
+            0.130316710643
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.172971678282,
+          "ci": [
+            0.124298531255,
+            0.21722736657
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0957056839915,
+          "ci": [
+            0.0527648904749,
+            0.140534161805
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.318014775952,
+          "ci": [
+            0.263458383074,
+            0.369971305604
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.32098813187,
+          "ci": [
+            0.266949436935,
+            0.373097611496
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.104327520121,
+          "ci": [
+            0.0533885052827,
+            0.151020413265
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.118506906587,
+          "ci": [
+            -0.172792842734,
+            -0.0661222525219
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.24536569174,
+          "ci": [
+            0.189669577982,
+            0.296318305445
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.217811270573,
+          "ci": [
+            0.156509738684,
+            0.271086846604
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.0667678910429,
+          "ci": [
+            -0.113409609598,
+            -0.0223374172168
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.270747040891,
+          "ci": [
+            -0.325118247707,
+            -0.210272077288
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge"
+          ],
+          "diff": -0.0908414662728,
+          "ci": [
+            -0.139276262029,
+            -0.0452198911217
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.266178440876,
+          "ci": [
+            0.211258162217,
+            0.317992486983
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.249912180886,
+          "ci": [
+            0.1905969615,
+            0.303298453399
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0790919190399,
+          "ci": [
+            0.0371823650234,
+            0.120225155516
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.247100131629,
+          "ci": [
+            -0.298738055956,
+            -0.195257165569
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.226059608455,
+          "ci": [
+            -0.283132172992,
+            -0.160386329514
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.0529957114866,
+          "ci": [
+            0.0231970603943,
+            0.0848637850791
+          ],
+          "survives_fdr": true
+        }
+      ]
+    },
+    "GSE41169": {
+      "n": 89,
+      "clocks": [
+        "Horvathv1",
+        "Horvathv2",
+        "Hannum",
+        "Lin",
+        "PhenoAge",
+        "DunedinPACE",
+        "YingCausAge",
+        "GrimAgeV2"
+      ],
+      "eigenvalues": [
+        3.95767114355,
+        1.87457389599,
+        0.529709489265,
+        0.453265286162,
+        0.351783974853,
+        0.349723706063,
+        0.281481328095,
+        0.201791176024
+      ],
+      "parallel_95th": [
+        1.6390051644,
+        1.40790412157,
+        1.2311878847,
+        1.1071397141,
+        0.998200652195,
+        0.897079254124,
+        0.799710030027,
+        0.693710565753
+      ],
+      "n_components_retained": 2,
+      "pc1_variance_explained": 0.494708892944,
+      "pc1_loadings": {
+        "Horvathv1": 0.392817219988,
+        "Horvathv2": 0.437604457554,
+        "Hannum": 0.411077995479,
+        "Lin": 0.373827381835,
+        "PhenoAge": 0.406200169201,
+        "DunedinPACE": -0.0510945246678,
+        "YingCausAge": 0.421692990219,
+        "GrimAgeV2": -0.00554389067168
+      },
+      "n_tetrad_tests": 140,
+      "n_independent_constraints": 20,
+      "n_tetrad_violations_uncorrected": 54,
+      "n_tetrad_violations_fdr": 43,
+      "n_quadruples_violating": 39,
+      "n_quadruples": 70,
+      "violations": [
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge"
+          ],
+          "diff": 0.130295681871,
+          "ci": [
+            0.0405721594048,
+            0.220146924062
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE"
+          ],
+          "diff": 0.135704578041,
+          "ci": [
+            0.00354119008159,
+            0.258109617771
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.154490652511,
+          "ci": [
+            -0.262512610316,
+            -0.0318073534758
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.13440799053,
+          "ci": [
+            0.00373233649269,
+            0.254987949819
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.202144703581,
+          "ci": [
+            0.0680878456238,
+            0.314448399391
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.0951618328752,
+          "ci": [
+            0.00555506612317,
+            0.188317053015
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.205640670265,
+          "ci": [
+            0.0633311068867,
+            0.31600171011
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.499385685289,
+          "ci": [
+            0.338045026186,
+            0.613454044921
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Horvathv2",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.478011875553,
+          "ci": [
+            0.314648473788,
+            0.588700057553
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "PhenoAge"
+          ],
+          "diff": -0.149563131713,
+          "ci": [
+            -0.255836369224,
+            -0.0290979267316
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.142082135968,
+          "ci": [
+            -0.250002371676,
+            -0.0259123248421
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.189537752317,
+          "ci": [
+            0.0791810500591,
+            0.292665859196
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.179025891287,
+          "ci": [
+            0.0554115668902,
+            0.284369309196
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.386440996141,
+          "ci": [
+            0.186759862441,
+            0.529115199316
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.37253798041,
+          "ci": [
+            0.184643291445,
+            0.506211097199
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.181286257977,
+          "ci": [
+            0.0514636739403,
+            0.297044155308
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.161078812734,
+          "ci": [
+            0.0501100238708,
+            0.262443580982
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "YingCausAge"
+          ],
+          "diff": 0.122139296224,
+          "ci": [
+            0.0140416208662,
+            0.225718698596
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.211682673289,
+          "ci": [
+            0.0848259338993,
+            0.320239210671
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.169027112028,
+          "ci": [
+            0.0488019634363,
+            0.271389038018
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.388444592613,
+          "ci": [
+            0.205562742593,
+            0.526993442275
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.398736896282,
+          "ci": [
+            0.224120351001,
+            0.532266947919
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.431292354088,
+          "ci": [
+            0.245158481036,
+            0.564759245727
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.409898439421,
+          "ci": [
+            0.232259074774,
+            0.534937402824
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.117652719801,
+          "ci": [
+            -0.22283201869,
+            -0.00223625511593
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv1",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.396219615736,
+          "ci": [
+            -0.551800095162,
+            -0.164315952126
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "DunedinPACE"
+          ],
+          "diff": -0.14371280742,
+          "ci": [
+            -0.25747629447,
+            -0.0144694693989
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.171854186026,
+          "ci": [
+            -0.285957308993,
+            -0.0390554493919
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "Lin",
+            "GrimAgeV2"
+          ],
+          "diff": -0.150705867119,
+          "ci": [
+            -0.259918067047,
+            -0.0282463286184
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.146945829906,
+          "ci": [
+            0.0108880276276,
+            0.269499320865
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.497783170917,
+          "ci": [
+            0.280425221889,
+            0.624091951128
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Hannum",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.488659179079,
+          "ci": [
+            0.27417844556,
+            0.619133447353
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.199854889995,
+          "ci": [
+            0.0651715995703,
+            0.304697881588
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.116896711484,
+          "ci": [
+            0.00417372157211,
+            0.236296288988
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.228880727225,
+          "ci": [
+            0.0903772707191,
+            0.339234716759
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.407182201545,
+          "ci": [
+            0.24716495568,
+            0.521075044737
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.435251009767,
+          "ci": [
+            0.278847223949,
+            0.54337469187
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.480358183604,
+          "ci": [
+            0.255779151412,
+            0.611174188579
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.454745409008,
+          "ci": [
+            0.240755847194,
+            0.588651495588
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.149348582992,
+          "ci": [
+            -0.265091646822,
+            -0.0223778716136
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Horvathv2",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.509001486849,
+          "ci": [
+            -0.632297828257,
+            -0.315646905394
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE"
+          ],
+          "diff": 0.199568162924,
+          "ci": [
+            0.0687827504488,
+            0.311002123792
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "PhenoAge",
+            "GrimAgeV2"
+          ],
+          "diff": 0.222948918833,
+          "ci": [
+            0.0933491812423,
+            0.336328026004
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.374261942644,
+          "ci": [
+            0.208977547721,
+            0.492232640733
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "Lin",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.388126302401,
+          "ci": [
+            0.202830970077,
+            0.522590140163
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.492377405472,
+          "ci": [
+            0.298937855501,
+            0.61553220741
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.48484964569,
+          "ci": [
+            0.292386540326,
+            0.604270628591
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Hannum",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.141022218727,
+          "ci": [
+            -0.260096572235,
+            -0.0147125549901
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Hannum",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.477133040103,
+          "ci": [
+            -0.597029035871,
+            -0.283627453604
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.384908201687,
+          "ci": [
+            0.199882666952,
+            0.523061578028
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "DunedinPACE",
+            "GrimAgeV2"
+          ],
+          "diff": 0.369146517733,
+          "ci": [
+            0.202990275925,
+            0.487235275645
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "Lin",
+            "PhenoAge",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.115125833085,
+          "ci": [
+            -0.21801655777,
+            -0.0116335975027
+          ],
+          "survives_fdr": false
+        },
+        {
+          "quad": [
+            "Lin",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.391049764523,
+          "ci": [
+            -0.522621163513,
+            -0.213487592619
+          ],
+          "survives_fdr": true
+        },
+        {
+          "quad": [
+            "PhenoAge",
+            "DunedinPACE",
+            "YingCausAge",
+            "GrimAgeV2"
+          ],
+          "diff": -0.487387420015,
+          "ci": [
+            -0.593703877315,
+            -0.319833603561
+          ],
+          "survives_fdr": true
+        }
+      ]
+    },
+    "loading_congruence_across_cohorts": 0.939583123207,
+    "external_contrast": {
+      "labels": [
+        "diseasestatus (1=control, 2=scz patient): 1",
+        "diseasestatus (1=control, 2=scz patient): 2"
+      ],
+      "n_per_group": [
+        33,
+        56
+      ],
+      "d_single": {
+        "Horvathv1": -0.337570414394,
+        "Horvathv2": -0.361698500748,
+        "Hannum": -0.155725462703,
+        "Lin": -0.149030771659,
+        "PhenoAge": -0.140504678192,
+        "DunedinPACE": 0.629385067015,
+        "YingCausAge": -0.315115736124,
+        "GrimAgeV2": 0.715360650045
+      },
+      "median_abs_d_single": 0.326343075259,
+      "max_abs_d_single": 0.715360650045,
+      "d_ensemble": -0.0326586839522,
+      "ensemble_p": 0.882041874863,
+      "gap_vs_median_single": -0.293684391307,
+      "gap_ci": [
+        -0.417422545421,
+        0.217950026555
       ],
       "ensemble_beats_median_single": false
     }

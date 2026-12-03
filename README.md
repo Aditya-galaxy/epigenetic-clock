@@ -306,6 +306,9 @@ change and they correlate at about -0.6 by construction. Including them rejects 
 for a reason that is designed in rather than discovered. That choice was made before the result
 was seen.
 
+**These four-clock numbers are superseded. Read the eight-clock section below before relying on
+them.** They are kept because the correction is only legible beside what it corrects.
+
 | Test | GSE40279 (n=656) | GSE41169 (n=89) |
 |---|---|---|
 | Variance explained by the first component | 67.2% | 65.0% |
@@ -444,6 +447,53 @@ and Ryan's Figure 1b that the commentary warns about.
 **With DamAge and AdaptAge included**, parallel analysis retains 2 components and 27 of 45 tetrads
 are violated in GSE40279, as expected from their construction. The pre-specified exclusion was
 the right call.
+
+## Seven clocks instead of four: one dominant component, but not a single factor
+
+A one-factor model over four indicators is just-identified. In the corrected accounting it has
+**two** vanishing-tetrad constraints, not three: a quadruple admits three pairwise differences but
+the third is the difference of the other two, so reporting "2 of 3" both overstated the number of
+tests and understated the rejection. `scripts/run_more_clocks.py` removes the width limitation by
+running more published clocks on the same people.
+
+**The primary wide set is seven clocks, and GrimAge is not one of them.** 7% of GrimAgeV2's CpGs
+are absent from GSE40279 entirely; biolearn freezes those at reference medians, so it is the one
+indicator with a degraded input. It is also the indicator the earlier two-component reading
+rested on: dropping it returns one component in both cohorts. An indicator that flips the verdict
+and has a damaged input cannot carry a primary analysis. It is reported as a declared
+sensitivity instead.
+
+| Clock set | Cohort | PC1 | Components | Tetrads violated (FDR) | df |
+|---|---|---:|---:|---:|---:|
+| Four | GSE40279 | 67.2% | 1 | 1 of 2 | 2 |
+| **Seven** | GSE40279 | **54.8%** | **1** | **21 of 70** (22/35 quadruples) | 14 |
+| **Seven** | GSE41169 | **53.6%** | **1** | **19 of 70** (22/35 quadruples) | 14 |
+| Seven + GrimAge | GSE40279 | 50.9% | **2** | 80 of 140 | 20 |
+| Seven + GrimAge | GSE41169 | 46.9% | **2** | 57 of 140 | 20 |
+
+Counts are bootstrap tests surviving Benjamini-Hochberg across the family. Without a correction,
+5% of this many overlapping intervals exclude zero by construction.
+
+**One dominant component survives a properly over-identified test.** Seven indicators give
+fourteen degrees of freedom where four gave two. Parallel analysis retains one component in both
+cohorts and the loading pattern replicates at Tucker's phi 0.980. The earlier finding was not an
+artefact of width; it holds where the test has power to reject it.
+
+**Rank one is nonetheless rejected.** Twenty-one of seventy tests survive FDR in the larger
+cohort, and twenty-two of thirty-five quadruples violate. So the clocks are neither seven
+unrelated measurements nor one latent quantity: there is a strong first dimension and reliable
+structure beyond it.
+
+**Cell adjustment no longer looks like the explanation.** At four indicators every violation
+disappeared after adjusting for leukocyte proportions, which read as composition being the source
+of the departure. At seven it moves 21 to 22 in GSE40279, which is nothing. The earlier result
+was the behaviour of a nearly saturated model. It drops from 19 to 7 in GSE41169, but that cohort
+has 89 people and its intervals are wide.
+
+**What the GrimAge row is doing here.** Adding one clock with 7% of its sites frozen at external
+medians takes the verdict from one component to two, in both cohorts. That is worth keeping
+visible: a dimensionality conclusion that turns on a single indicator is fragile regardless of
+which way it points, and this one happened to point at the more interesting answer.
 
 ## Related work: an independent single-factor result, and where this differs
 

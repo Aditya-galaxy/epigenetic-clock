@@ -1,0 +1,153 @@
+{
+  "clocks": [
+    "Horvathv1",
+    "Horvathv2",
+    "Hannum",
+    "Lin",
+    "PhenoAge",
+    "GrimAgeV2",
+    "DunedinPACE",
+    "YingCausAge"
+  ],
+  "n_cpgs": 2962,
+  "cohorts": {
+    "train": {
+      "n": 656,
+      "per_clock": {
+        "Horvathv1": {
+          "n_cpgs": 353,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.9183434720662659,
+          "mean_prediction": 61.70268496332192
+        },
+        "Horvathv2": {
+          "n_cpgs": 391,
+          "cpgs_absent_from_cohort": 1,
+          "fraction_absent": 0.0025575447570332483,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.9401871034251695,
+          "mean_prediction": 61.33721480881844
+        },
+        "Hannum": {
+          "n_cpgs": 71,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.9460743037598709,
+          "mean_prediction": 68.7832717069937
+        },
+        "Lin": {
+          "n_cpgs": 99,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.931801090893088,
+          "mean_prediction": 64.03506084231581
+        },
+        "PhenoAge": {
+          "n_cpgs": 513,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.8520562723362349,
+          "mean_prediction": 56.145908652120255
+        },
+        "GrimAgeV2": {
+          "n_cpgs": 1030,
+          "cpgs_absent_from_cohort": 72,
+          "fraction_absent": 0.06990291262135923,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.9166285257588046,
+          "mean_prediction": 68.45670880442789
+        },
+        "DunedinPACE": {
+          "n_cpgs": 173,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.11606239033885792,
+          "mean_prediction": 0.7812259850132904
+        },
+        "YingCausAge": {
+          "n_cpgs": 585,
+          "cpgs_absent_from_cohort": 1,
+          "fraction_absent": 0.0017094017094017094,
+          "scattered_values_mean_filled": 0,
+          "r_with_age": 0.9009572955861451,
+          "mean_prediction": 59.836255280581966
+        }
+      }
+    },
+    "test": {
+      "n": 89,
+      "per_clock": {
+        "Horvathv1": {
+          "n_cpgs": 353,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 24,
+          "r_with_age": 0.9358278040779429,
+          "mean_prediction": 31.757959631779602
+        },
+        "Horvathv2": {
+          "n_cpgs": 391,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 21,
+          "r_with_age": 0.9595734050102327,
+          "mean_prediction": 28.934761120140596
+        },
+        "Hannum": {
+          "n_cpgs": 71,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 4,
+          "r_with_age": 0.9313565403008197,
+          "mean_prediction": 31.752499903933895
+        },
+        "Lin": {
+          "n_cpgs": 99,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 4,
+          "r_with_age": 0.8861020985483943,
+          "mean_prediction": 25.62548183789394
+        },
+        "PhenoAge": {
+          "n_cpgs": 513,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 24,
+          "r_with_age": 0.9139662708527329,
+          "mean_prediction": 26.320874338325936
+        },
+        "GrimAgeV2": {
+          "n_cpgs": 1030,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 97,
+          "r_with_age": 0.8505485699219877,
+          "mean_prediction": 45.75217136931363
+        },
+        "DunedinPACE": {
+          "n_cpgs": 173,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 7,
+          "r_with_age": 0.4856923655366095,
+          "mean_prediction": 0.69356125504645
+        },
+        "YingCausAge": {
+          "n_cpgs": 585,
+          "cpgs_absent_from_cohort": 0,
+          "fraction_absent": 0.0,
+          "scattered_values_mean_filled": 38,
+          "r_with_age": 0.921508849801209,
+          "mean_prediction": 24.713885062963108
+        }
+      }
+    }
+  }
+}

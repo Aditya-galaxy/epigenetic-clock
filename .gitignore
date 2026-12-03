@@ -11,3 +11,7 @@ data/
 # by 6 cell types, and committing it means the cell-composition step is reproducible without
 # first downloading 128 MB and rebuilding it.
 !data/cell_reference.csv
+
+# Streamed beta caches for the wide clock set: regenerable from the GEO accessions by
+# scripts/run_more_clocks.py, and too large to belong in the repository.
+data/wide_clock_cache/
