@@ -83,7 +83,11 @@ def model_cpgs(model):
         values = coef["var"].astype(str)
     else:
         values = coef.index.astype(str)
-    return sorted({v for v in values if v.startswith("cg")})
+    # Illumina probe ids begin cg, ch or rs. An earlier version kept only "cg" and silently
+    # discarded six probes that carry real coefficients and are present in both cohorts: two in
+    # Hannum, four in CausAge. Throwing away available data and letting biolearn freeze those
+    # sites at reference medians moved Hannum by up to 1.7 years.
+    return sorted({v for v in values if v.startswith(("cg", "ch.", "rs"))})
 
 
 def parse_sex(meta):
@@ -169,7 +173,16 @@ def main():
         for name, model in models.items():
             need = model_cpgs(model)
             frame = X.reindex(columns=need)
-            filled = int(frame.isna().sum().sum())
+            # Two different kinds of missingness, which an earlier version reported as one
+            # number and claimed to fix. A column absent from the cohort entirely is all-NaN,
+            # and fillna(frame.mean()) cannot fill it: the mean of an all-NaN column is NaN, so
+            # every value survived the fill and reached biolearn, which imputed it from its own
+            # reference medians. Scattered per-sample gaps are genuinely mean-filled. They are
+            # counted separately now, and a clock missing whole columns is flagged, because a
+            # site frozen at an external median contributes no between-sample variance and is
+            # not the same thing as a filled gap.
+            absent = [c for c in need if c not in X.columns or frame[c].isna().all()]
+            scattered = int(frame.drop(columns=absent).isna().sum().sum())
             frame = frame.fillna(frame.mean())
             out = model.predict(GeoData(metadata=gmeta, dnam=frame.T.copy()))
             col = AGE_COLUMN.get(name, "Predicted")
@@ -179,9 +192,14 @@ def main():
             pd.DataFrame({"age": age.values, "predicted": pred}).to_csv(
                 f"{args.out_dir}/{name}_{cohort}.csv", index=False)
             r = float(np.corrcoef(age.values, pred)[0, 1])
-            per[name] = {"missing_betas_filled": filled, "r_with_age": r,
-                         "mean_prediction": float(np.mean(pred))}
-            print(f"    {name:14s} r with age {r:+.3f}   filled {filled}")
+            frac = len(absent) / len(need)
+            per[name] = {"n_cpgs": len(need), "cpgs_absent_from_cohort": len(absent),
+                         "fraction_absent": frac,
+                         "scattered_values_mean_filled": scattered,
+                         "r_with_age": r, "mean_prediction": float(np.mean(pred))}
+            flag = "  <-- degraded input" if frac > 0.02 else ""
+            print(f"    {name:14s} r with age {r:+.3f}   absent CpGs {len(absent):4d}"
+                  f" ({frac:5.1%})   mean-filled {scattered}{flag}")
         report["cohorts"][cohort] = {"n": len(X), "per_clock": per}
         print()
 

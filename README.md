@@ -448,56 +448,52 @@ and Ryan's Figure 1b that the commentary warns about.
 are violated in GSE40279, as expected from their construction. The pre-specified exclusion was
 the right call.
 
-## Eight clocks instead of four, and both conclusions above fall
+## Seven clocks instead of four: one dominant component, but not a single factor
 
-A one-factor model over four indicators is just-identified: two degrees of freedom, three tetrad
-differences. It is the sharpest test available at that width and it is not a powerful one, which
-was recorded as a limitation above rather than discovered later. `scripts/run_more_clocks.py`
-removes the limitation by running eight published clocks on the same people: four trained on
-chronological age (Horvath multi-tissue, Horvath skin and blood, Hannum, Lin), two on phenotype
-or mortality (PhenoAge, GrimAge version 2), one on rate of change (DunedinPACE), and one selected
-by epigenome-wide Mendelian randomisation (CausAge). That gives twenty degrees of freedom and
-seventy quadruples, so rank one is genuinely at risk.
+A one-factor model over four indicators is just-identified. In the corrected accounting it has
+**two** vanishing-tetrad constraints, not three: a quadruple admits three pairwise differences but
+the third is the difference of the other two, so reporting "2 of 3" both overstated the number of
+tests and understated the rejection. `scripts/run_more_clocks.py` removes the width limitation by
+running more published clocks on the same people.
 
-| Clock set | Cohort | PC1 | Components retained | Tetrads violated |
-|---|---|---:|---:|---:|
-| Four | GSE40279 | 67.2% | **1** | 2 of 3 |
-| Four, cell-adjusted | GSE40279 | 66.9% | **1** | **0 of 3** |
-| **Eight** | GSE40279 | 50.8% | **2** | **113 of 210** |
-| **Eight, cell-adjusted** | GSE40279 | 50.0% | **2** | **112 of 210** |
-| **Eight** | GSE41169 | 47.2% | **2** | 92 of 210 |
-| **Eight, cell-adjusted** | GSE41169 | 49.5% | **2** | 77 of 210 |
+**The primary wide set is seven clocks, and GrimAge is not one of them.** 7% of GrimAgeV2's CpGs
+are absent from GSE40279 entirely; biolearn freezes those at reference medians, so it is the one
+indicator with a degraded input. It is also the indicator the earlier two-component reading
+rested on: dropping it returns one component in both cohorts. An indicator that flips the verdict
+and has a damaged input cannot carry a primary analysis. It is reported as a declared
+sensitivity instead.
 
-**The single factor was an artefact of having four indicators.** With eight, parallel analysis
-retains two components in both cohorts and the first takes about half the variance rather than
-two thirds. The claim above that the clocks behave as noisy measures of one latent quantity does
-not survive a test with enough indicators to reject it.
+| Clock set | Cohort | PC1 | Components | Tetrads violated (FDR) | df |
+|---|---|---:|---:|---:|---:|
+| Four | GSE40279 | 67.2% | 1 | 1 of 2 | 2 |
+| **Seven** | GSE40279 | **54.8%** | **1** | **21 of 70** (22/35 quadruples) | 14 |
+| **Seven** | GSE41169 | **53.6%** | **1** | **19 of 70** (22/35 quadruples) | 14 |
+| Seven + GrimAge | GSE40279 | 50.9% | **2** | 80 of 140 | 20 |
+| Seven + GrimAge | GSE41169 | 46.9% | **2** | 57 of 140 | 20 |
 
-**Cell composition does not rescue it either.** The finding above, that every tetrad violation
-disappears after adjusting for leukocyte proportions, held across three tetrads. Across 210 it
-moves 113 to 112. Adjustment changed essentially nothing at the width where the test has power,
-so the earlier result was the behaviour of a nearly saturated model rather than evidence that
-composition was the source of the departure.
+Counts are bootstrap tests surviving Benjamini-Hochberg across the family. Without a correction,
+5% of this many overlapping intervals exclude zero by construction.
 
-What survives from the earlier sections is narrower. There is a strong first dimension, about
-half the variance, with loadings that still replicate across cohorts at Tucker's phi 0.932. The
-clocks are clearly not eight unrelated measurements. But "one process measured noisily" is not
-supported, and the question in that section's heading now has a different answer than the section
-gives: more than one thing is being measured.
+**One dominant component survives a properly over-identified test.** Seven indicators give
+fourteen degrees of freedom where four gave two. Parallel analysis retains one component in both
+cohorts and the loading pattern replicates at Tucker's phi 0.980. The earlier finding was not an
+artefact of width; it holds where the test has power to reject it.
 
-**The convergence with the Cebu analysis changes meaning too.** Their single-factor solution rests
-on six indicators and the eigenvalue-above-one rule, which over-extracts in one direction and
-under-tests in another. Finding one factor there and two here, with the difference tracking how
-many indicators were available and whether rank one was tested at all, is a reason to doubt
-single-factor solutions for clocks generally rather than a disagreement to adjudicate.
+**Rank one is nonetheless rejected.** Twenty-one of seventy tests survive FDR in the larger
+cohort, and twenty-two of thirty-five quadruples violate. So the clocks are neither seven
+unrelated measurements nor one latent quantity: there is a strong first dimension and reliable
+structure beyond it.
 
-**One artefact caught while building this**, recorded because it would have passed for a
-well-behaved indicator. GrimAge indexes its coefficient table by sub-model name, not by CpG, so
-reading the index returns no CpG sites at all. Every lookup missed, all 1,030 sites were filled
-with column means, and the clock then predicted almost perfectly from the age covariate it is
-handed: r = 0.998 with chronological age on 894,784 filled values. In a factor analysis that would
-have arrived as an unusually clean indicator and loaded hard on the common factor. `model_cpgs()`
-now reads GrimAge's `var` column, and with real methylation it reads r = 0.917.
+**Cell adjustment no longer looks like the explanation.** At four indicators every violation
+disappeared after adjusting for leukocyte proportions, which read as composition being the source
+of the departure. At seven it moves 21 to 22 in GSE40279, which is nothing. The earlier result
+was the behaviour of a nearly saturated model. It drops from 19 to 7 in GSE41169, but that cohort
+has 89 people and its intervals are wide.
+
+**What the GrimAge row is doing here.** Adding one clock with 7% of its sites frozen at external
+medians takes the verdict from one component to two, in both cohorts. That is worth keeping
+visible: a dimensionality conclusion that turns on a single indicator is fragile regardless of
+which way it points, and this one happened to point at the more interesting answer.
 
 ## Related work: an independent single-factor result, and where this differs
 

@@ -39,6 +39,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import math
 import os
 import pathlib
 import sys
@@ -62,8 +63,17 @@ BY_DESIGN_OPPOSED = ["YingDamAge", "YingAdaptAge"]
 # is just-identified: two degrees of freedom and three tetrad differences, which is the sharpest
 # test available at that width and not a powerful one. Eight gives twenty degrees of freedom and
 # seventy quadruples, so rank one is genuinely at risk of rejection rather than barely testable.
+# Seven clocks, not eight. GrimAgeV2 is excluded from the primary wide set because 7% of its
+# CpGs are absent from GSE40279 entirely and biolearn freezes them at reference medians, so it
+# is the one indicator whose input is degraded. That matters because the whole "two components"
+# reading rested on it: dropping it returns one component in both cohorts. An indicator that
+# flips the verdict and has a damaged input cannot carry the primary analysis. It is kept as a
+# declared sensitivity, WIDE_PLUS_GRIM, so the dependence is visible rather than buried.
+# Seven indicators still give k(k-3)/2 = 14 vanishing-tetrad constraints, so the model is
+# properly over-identified; four gave two.
 WIDE = ["Horvathv1", "Horvathv2", "Hannum", "Lin",
-        "PhenoAge", "GrimAgeV2", "DunedinPACE", "YingCausAge"]
+        "PhenoAge", "DunedinPACE", "YingCausAge"]
+WIDE_PLUS_GRIM = [*WIDE, "GrimAgeV2"]
 # The wide set lives in its own directory. Four of its clocks share a name with the originals
 # but are not the same numbers: scripts/run_more_clocks.py extracts CpGs differently (GrimAge
 # forced that) and fills missing betas differently. Mixing the two would compare predictions
@@ -122,15 +132,31 @@ def parallel_analysis(X, n_iter, rng):
 
 
 def tetrads(R, names):
-    """All three tetrad differences for every quadruple of indicators."""
+    """Two tetrad differences per quadruple: the independent ones.
+
+    A quadruple admits three pairwise differences but only two are independent, because the
+    third is their difference identically. Reporting all three inflates the apparent number of
+    tests by half and makes the count inconsistent between widths: at four indicators it turns a
+    rejection on both available constraints into a cosmetically milder "2 of 3".
+
+    Note also that the number of algebraically independent vanishing-tetrad constraints a
+    one-factor model implies is k(k-3)/2, which is 2 at k=4 and 20 at k=8. Those are the degrees
+    of freedom; the per-quadruple tests below are more numerous than that and overlapping, so
+    they are corrected for multiplicity rather than counted as independent evidence.
+    """
     out = []
     for quad in itertools.combinations(range(len(names)), 4):
         i, j, k, l = quad
-        pairings = [((i, j), (k, l)), ((i, k), (j, l)), ((i, l), (j, k))]
-        for (a, b), (c, d) in itertools.combinations(pairings, 2):
+        p1, p2, p3 = ((i, j), (k, l)), ((i, k), (j, l)), ((i, l), (j, k))
+        for (a, b), (c, d) in ((p1, p2), (p1, p3)):
             out.append((quad, (a, b, c, d),
                         R[a[0], a[1]] * R[b[0], b[1]] - R[c[0], c[1]] * R[d[0], d[1]]))
     return out
+
+
+def independent_constraints(k):
+    """Vanishing-tetrad degrees of freedom of a one-factor model over k indicators."""
+    return k * (k - 3) // 2
 
 
 def tetrad_test(X, names, n_boot, rng):
@@ -143,9 +169,34 @@ def tetrad_test(X, names, n_boot, rng):
         Rb = np.corrcoef(X[idx].T)
         boot[b] = [t[2] for t in tetrads(Rb, names)]
     lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
-    viol = [(base[i][0], float(base[i][2]), float(lo[i]), float(hi[i]))
-            for i in range(len(base)) if lo[i] > 0 or hi[i] < 0]
-    return len(base), viol
+    # Bootstrap two-sided p for each difference, then Benjamini-Hochberg across the family.
+    # Without a correction, 5% of this many overlapping intervals exclude zero by construction.
+    se = boot.std(axis=0, ddof=1)
+    obs = np.array([t[2] for t in base])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        z = np.where(se > 0, np.abs(obs) / se, 0.0)
+    pvals = 2 * (1 - 0.5 * (1 + erf_approx(z / np.sqrt(2))))
+    order = np.argsort(pvals)
+    m = len(pvals)
+    thresh = np.zeros(m, dtype=bool)
+    crit = pvals[order] <= (np.arange(1, m + 1) / m) * 0.05
+    if crit.any():
+        thresh[order[: np.max(np.where(crit)[0]) + 1]] = True
+    viol = [(base[i][0], float(obs[i]), float(lo[i]), float(hi[i]), bool(thresh[i]))
+            for i in range(m) if lo[i] > 0 or hi[i] < 0]
+    n_fdr = int(thresh.sum())
+    n_quads = len({base[i][0] for i in range(m) if lo[i] > 0 or hi[i] < 0})
+    return len(base), viol, n_fdr, n_quads
+
+
+def erf_approx(x):
+    """Abramowitz and Stegun 7.1.26, vectorised: avoids a scipy dependency for one function."""
+    sign = np.sign(x)
+    x = np.abs(x)
+    t = 1.0 / (1.0 + 0.3275911 * x)
+    y = 1.0 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t
+                - 0.284496736) * t + 0.254829592) * t * np.exp(-x * x)
+    return sign * y
 
 
 def loadings(X):
@@ -241,8 +292,11 @@ def main():
     ap.add_argument("--iter", type=int, default=2000)
     ap.add_argument("--out", default="results/ensemble_test.json")
     args = ap.parse_args()
-    rng = np.random.default_rng(SEED)
-    report = {"primary_clocks": PRIMARY, "excluded_by_design": BY_DESIGN_OPPOSED}
+    report = {"primary_clocks": PRIMARY, "excluded_by_design": BY_DESIGN_OPPOSED,
+              # Recorded so a reader can tell which settings produced these numbers: the
+              # committed file was once generated at values other than the defaults, and the
+              # tetrad count differs between them by more than the text implied.
+              "settings": {"boot": args.boot, "parallel_iter": args.iter, "seed": SEED}}
 
     variants = [("", None)]
     if any(cell_proportions(c) is not None for c in COHORTS):
@@ -250,8 +304,9 @@ def main():
 
     sets = [("primary", PRIMARY, "results"),
             ("all_six", PRIMARY + BY_DESIGN_OPPOSED, "results")]
-    if all(os.path.exists(f"{WIDE_DIR}/{c}_train.csv") for c in WIDE):
-        sets.append(("wide_eight", WIDE, WIDE_DIR))
+    if all(os.path.exists(f"{WIDE_DIR}/{c}_train.csv") for c in WIDE_PLUS_GRIM):
+        sets.append(("wide_seven", WIDE, WIDE_DIR))
+        sets.append(("wide_seven_plus_grimage", WIDE_PLUS_GRIM, WIDE_DIR))
 
     for suffix, adjust in variants:
       for setname, clocks, where in sets:
@@ -264,19 +319,19 @@ def main():
                 continue
             df = load(cohort, clocks, cells, directory=where)
             X = df.values
-            obs, thresh, nfac = parallel_analysis(X, args.iter, rng)
-            pc1, var1 = loadings(X)
-            load_vecs[cohort] = pc1
-            # Each set and cohort gets its own stream, derived from the seed and their names.
-            # With one shared generator, adding a clock set shifted how much randomness earlier
-            # sets consumed and changed their bootstrap intervals: a borderline tetrad in the
-            # cell-adjusted primary set flipped between 0 and 1 violations purely from that.
-            # A result must not depend on what else the script happened to compute.
-            # hashlib, not hash(): Python randomises string hashing per process, so hash()
-            # here would make the output differ between runs, which is the opposite of the fix.
+            # Each set and cohort draws from its own stream, derived from the seed and their
+            # names. With one shared generator, adding or reordering a clock set shifted how
+            # much randomness earlier sets consumed and changed their intervals. An earlier fix
+            # covered the tetrad bootstrap only and left parallel analysis and the external
+            # contrast sharing a generator, so the defect survived in two of the three places
+            # it occurred. hashlib, not hash(): Python randomises string hashing per process,
+            # which would make output differ between runs.
             digest = hashlib.sha256(f"{SEED}|{setname}|{acc}".encode()).digest()
             sub_rng = np.random.default_rng(int.from_bytes(digest[:8], "big"))
-            n_tet, viol = tetrad_test(X, clocks, args.boot, sub_rng)
+            obs, thresh, nfac = parallel_analysis(X, args.iter, sub_rng)
+            n_tet, viol, n_fdr, n_quads = tetrad_test(X, clocks, args.boot, sub_rng)
+            pc1, var1 = loadings(X)
+            load_vecs[cohort] = pc1
             report[setname][acc] = {
                 "n": int(X.shape[0]), "clocks": clocks,
                 "eigenvalues": obs.tolist(),
@@ -284,10 +339,14 @@ def main():
                 "n_components_retained": nfac,
                 "pc1_variance_explained": var1,
                 "pc1_loadings": dict(zip(clocks, pc1.tolist(), strict=True)),
-                "n_tetrads": n_tet,
-                "n_tetrad_violations": len(viol),
-                "violations": [{"quad": [clocks[i] for i in q], "diff": d,
-                                "ci": [lo, hi]} for q, d, lo, hi in viol],
+                "n_tetrad_tests": n_tet,
+                "n_independent_constraints": independent_constraints(len(clocks)),
+                "n_tetrad_violations_uncorrected": len(viol),
+                "n_tetrad_violations_fdr": n_fdr,
+                "n_quadruples_violating": n_quads,
+                "n_quadruples": math.comb(len(clocks), 4),
+                "violations": [{"quad": [clocks[i] for i in q], "diff": d, "ci": [lo, hi],
+                                "survives_fdr": f} for q, d, lo, hi, f in viol],
             }
         if len(load_vecs) == 2:
             report[setname]["loading_congruence_across_cohorts"] = tucker_phi(
@@ -296,10 +355,13 @@ def main():
             report[setname]["external_contrast"] = ensemble_vs_single(
                 load("test", clocks, cell_proportions("test") if adjust else None,
                      directory=where),
-                groups(TEST_MATRIX), rng, args.boot)
+                groups(TEST_MATRIX),
+                np.random.default_rng(int.from_bytes(hashlib.sha256(
+                    f"{SEED}|contrast|{setname}".encode()).digest()[:8], "big")),
+                args.boot)
 
     print(f"{'set':24s} {'cohort':10s} {'n':>5s} {'PC1 var':>8s} {'factors':>8s} "
-          f"{'tetrad violations':>19s}")
+          f"{'tetrad violations':>34s}")
     for setname in [k for k in report if isinstance(report[k], dict)
                     and any(a in report[k] for a in COHORTS.values())]:
         for acc in COHORTS.values():
@@ -309,7 +371,10 @@ def main():
             print(f"{setname:24s} {acc:10s} {r['n']:5d} "
                   f"{r['pc1_variance_explained']:7.1%} "
                   f"{r['n_components_retained']:8d} "
-                  f"{r['n_tetrad_violations']:>8d} of {r['n_tetrads']:<8d}")
+                  f"{r['n_tetrad_violations_fdr']:>4d} FDR /"
+                  f"{r['n_tetrad_violations_uncorrected']:>4d} raw of {r['n_tetrad_tests']:<4d}"
+                  f"  ({r['n_quadruples_violating']}/{r['n_quadruples']} quads,"
+                  f" df={r['n_independent_constraints']})")
         if "loading_congruence_across_cohorts" in report[setname]:
             print(f"{'':24s} loading congruence across cohorts (Tucker phi): "
                   f"{report[setname]['loading_congruence_across_cohorts']:+.3f}")
