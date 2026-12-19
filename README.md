@@ -441,8 +441,9 @@ makes of it.
 
 ### What this does to a reported finding
 
-The group comparison in `clock_choice_flips` becomes a worked example. Welch tests, 33 patients
-against 56 controls:
+The group comparison in `clock_choice_flips` becomes a worked example. Welch tests, 33 controls
+against 56 patients. Differences are controls minus patients, so a positive value means controls
+read older:
 
 | Clock | Unadjusted | Cell-adjusted |
 |---|---|---|
@@ -452,7 +453,7 @@ against 56 controls:
 | **CausAge** | **+1.84 y, p = 0.031** | **+1.40 y, p = 0.082** |
 
 Every estimate shrinks, and the one result that cleared p < 0.05 no longer does. A paper
-reporting CausAge alone would have claimed accelerated ageing in schizophrenia; the claim does
+reporting CausAge alone would have claimed slower epigenetic ageing in schizophrenia; the claim does
 not survive adjustment for who was in the blood tube.
 
 **This is not the same as calling it an artefact.** Immune composition shifts with age are part
@@ -573,7 +574,7 @@ implies, and it is not made in either paper.
 
 `scripts/clock_choice_flips.py` asks it directly. GSE41169 holds 33 controls and 56 schizophrenia
 patients, which has the shape of a trial analysis: one group difference, several clocks, one
-conclusion per clock.
+conclusion per clock. Differences are controls minus patients.
 
 | Clock | Difference (years) | 95% CI | p | |
 |---|---:|---|---:|---|
@@ -588,7 +589,7 @@ conclusion per clock.
 **Every estimate points the same way, between +1.1 and +1.8 years, and one clears p < 0.05.**
 Nothing about the biology differs between rows. What differs is precision and which side of a
 threshold each clock lands on. A paper reporting only CausAge would conclude that schizophrenia
-shows accelerated epigenetic ageing; one reporting only Horvath would conclude it does not.
+shows slower epigenetic ageing; one reporting only Horvath would conclude it does not.
 
 This is a lower bound on the problem rather than a measurement of it: one cohort, one comparison,
 underpowered at 33 against 56. It shows the conclusion can turn on clock choice, not how often it
