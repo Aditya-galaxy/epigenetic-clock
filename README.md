@@ -452,7 +452,9 @@ read older:
 | PhenoAge | +1.08 y, p = 0.285 | +0.68 y, p = 0.465 |
 | **CausAge** | **+1.84 y, p = 0.031** | **+1.40 y, p = 0.082** |
 
-Every estimate shrinks, and the one result that cleared p < 0.05 no longer does. A paper
+Every estimate shrinks, and the one result that cleared p < 0.05 no longer does. (These are four clocks.
+DunedinPACE does clear p < 0.05 after the same adjustment, in the other direction: see the seven-clock
+table under "Does that disagreement change an answer?") A paper
 reporting CausAge alone would have claimed slower epigenetic ageing in schizophrenia; the claim does
 not survive adjustment for who was in the blood tube.
 
@@ -586,10 +588,33 @@ conclusion per clock. Differences are controls minus patients.
 | AdaptAge | +1.43 | [-1.92, +4.93] | 0.426 | null |
 | the elastic net in this repo | +1.20 | [-0.37, +2.76] | | null |
 
-**Every estimate points the same way, between +1.1 and +1.8 years, and one clears p < 0.05.**
+**Within this set, every estimate points the same way, between +1.1 and +1.8 years, and one clears
+p < 0.05.** That does not hold once more clocks are added: see the seven-clock table below.
 Nothing about the biology differs between rows. What differs is precision and which side of a
 threshold each clock lands on. A paper reporting only CausAge would conclude that schizophrenia
 shows slower epigenetic ageing; one reporting only Horvath would conclude it does not.
+
+### All seven clocks: the direction changes too
+
+The table above predates the wide clock set and has no DunedinPACE. `scripts/wide_group_contrast.py`
+runs the same contrast on the seven primary clocks. **Differences here are patients minus controls**,
+the opposite sign to the table above, in years except for DunedinPACE, which is a pace.
+
+| Clock | Age only | Age and cell proportions |
+|---|---|---|
+| Horvath | -1.50, p = 0.078 | -1.25, p = 0.124 |
+| Horvath skin and blood | -1.37, p = 0.036 | -1.15, p = 0.068 |
+| Hannum | -1.09, p = 0.205 | -0.55, p = 0.453 |
+| Lin | -0.89, p = 0.403 | -0.73, p = 0.479 |
+| PhenoAge | -1.04, p = 0.302 | -0.64, p = 0.487 |
+| CausAge | -1.70, p = 0.049 | -1.27, p = 0.118 |
+| **DunedinPACE** | **+0.066, p = 0.002** | **+0.055, p = 0.003** |
+| GrimAge v2 (sensitivity only) | +4.28, p = 0.0001 | +3.64, p = 0.0005 |
+
+Six clocks put patients younger and DunedinPACE has them ageing faster. DunedinPACE is the only one of
+the seven that passes after Holm correction (p = 0.014, and 0.021 with cell proportions). CausAge
+differs slightly from the table above because the wide set is computed by a separate pipeline. None of
+this is evidence about schizophrenia: smoking and medication are not adjusted for.
 
 This is a lower bound on the problem rather than a measurement of it: one cohort, one comparison,
 underpowered at 33 against 56. It shows the conclusion can turn on clock choice, not how often it
